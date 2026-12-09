@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PragmaMT, a translation model | Arvrita</title>
+<meta name="description" content="PragmaMT is a small, free translation model that runs on your own computer. It turns ten languages into English and is best at Telugu typed in English letters.">
+<link rel="canonical" href="https://arvrita.com/model/">
+<meta property="og:title" content="PragmaMT, a translation model | Arvrita">
+<meta property="og:description" content="PragmaMT is a small, free translation model that runs on your own computer. It turns ten languages into English and is best at Telugu typed in English letters.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arvrita">
+<meta property="og:url" content="https://arvrita.com/model/">
+<meta property="og:image" content="https://arvrita.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arvrita.com/og-image.png">
+<meta name="theme-color" content="#0d0e10">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/styles.css">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
+</head>
+<body class="antialiased">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</symbol><symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 5v14" />
+  <path d="m19 12-7 7-7-7" />
+</symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" />
+</symbol><symbol id="i-git-branch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M15 6a9 9 0 0 0-9 9V3" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+</symbol><symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 9 6 6 6-6" />
+</symbol></defs></svg>
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100] focus:bg-invert-bg focus:px-3 focus:py-2 focus:text-invert-fg">Skip to content</a>
+
+<nav id="site-nav" aria-label="Main" class="sticky top-0 left-0 z-50 w-full border-b border-line bg-bg/90 backdrop-blur-sm">
+ <div class="flex h-12 items-stretch justify-between">
+  <div class="flex min-w-0 items-stretch">
+   <a class="flex items-center gap-2.5 border-r border-line px-4 hover:opacity-70 sm:px-5" href="/" aria-label="Arvrita home"><svg class="h-7 w-auto" viewBox="0 0 809.44 200" aria-hidden="true" focusable="false"><g transform="translate(-31 -28)"><g><g><rect fill="var(--logo-bar)" x="32" y="192.29" width="12" height="35.71" rx="6"/><rect fill="var(--logo-bar)" x="54" y="139.9" width="14" height="71.43" rx="7"/><rect fill="var(--logo-bar)" x="77" y="85.14" width="16" height="66.67" rx="8"/></g><path fill="var(--logo-solid)" d="M101 28 H141 L225 228 H181 L121 85.14 L101 132.76 Z"/></g><g transform="translate(285 78) scale(1)"><path fill="var(--logo-word)" fill-rule="evenodd" d="M0 100 L38 0 H58 L96 100 H76 L69.16 82 H26.84 L20 100 Z M32.92 66 L48 26.32 L63.08 66 Z M108 0 H148 A28 28 0 0 1 159.12 53.7 L176.72 100 H156.72 L140 56 H126 V100 H108 Z M126 16 H148 A12 12 0 0 1 148 40 H126 Z M182.72 0 H202.72 L230.72 73.68 L258.72 0 H278.72 L240.72 100 H220.72 Z M288.72 0 H328.72 A28 28 0 0 1 339.84 53.7 L357.44 100 H337.44 L320.72 56 H306.72 V100 H288.72 Z M306.72 16 H328.72 A12 12 0 0 1 328.72 40 H306.72 Z M369.44 0 H387.44 V100 H369.44 Z M399.44 0 H479.44 V16 H448.44 V100 H430.44 V16 H399.44 Z M459.44 100 L497.44 0 H517.44 L555.44 100 H535.44 L528.6 82 H486.28 L479.44 100 Z M492.36 66 L507.44 26.32 L522.52 66 Z"/></g></g></svg></a>
+   <ul class="hidden h-full items-stretch lg:flex"><li class="flex items-stretch"><a class="nav-link group flex h-full items-center px-2.5 hud-label whitespace-nowrap text-muted hover:text-ink" href="/model/" aria-current="page"><span class="flex items-center gap-1.5 px-1.5 py-0.5 group-hover:bg-invert-bg group-hover:text-invert-fg">PragmaMT</span></a></li><li class="flex items-stretch"><a class="nav-link group flex h-full items-center px-2.5 hud-label whitespace-nowrap text-muted hover:text-ink" href="/docs/"><span class="flex items-center gap-1.5 px-1.5 py-0.5 group-hover:bg-invert-bg group-hover:text-invert-fg">Docs</span></a></li><li class="flex items-stretch"><a class="nav-link group flex h-full items-center px-2.5 hud-label whitespace-nowrap text-muted hover:text-ink" href="/research/"><span class="flex items-center gap-1.5 px-1.5 py-0.5 group-hover:bg-invert-bg group-hover:text-invert-fg">Research</span></a></li><li class="flex items-stretch"><a class="nav-link group flex h-full items-center px-2.5 hud-label whitespace-nowrap text-muted hover:text-ink" href="/about/"><span class="flex items-center gap-1.5 px-1.5 py-0.5 group-hover:bg-invert-bg group-hover:text-invert-fg">About</span></a></li></ul>
+  </div>
+  <div class="flex shrink-0 items-stretch">
+   <button type="button" data-theme-toggle aria-label="Switch to light theme" class="invert-block flex items-center justify-center text-muted hover:text-invert-fg w-12 border-l border-line"><span data-theme-icon><svg class="h-4 w-4" aria-hidden="true"><use href="#i-sun"/></svg></span></button>
+   <a href="/docs/#setup" class="nav-try inline-flex w-fit items-center justify-center gap-2 rounded-none font-mono font-bold uppercase tracking-[0.12em] whitespace-nowrap text-xs duration-150 bg-invert-bg text-invert-fg transition-opacity hover:opacity-85 h-full border-l border-line px-5">Get PragmaMT</a>
+   <div class="flex items-stretch lg:hidden"><button id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="flex w-12 items-center justify-center border-l border-line text-muted hover:bg-invert-bg hover:text-invert-fg"><span class="sr-only">Menu</span><svg class="h-5 w-5" aria-hidden="true"><use href="#i-menu"/></svg></button></div>
+  </div>
+ </div>
+ <div id="mobile-menu" hidden class="border-t border-line lg:hidden"><div class="flex flex-col"><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/model/" aria-current="page"><span class="flex items-center px-1.5 py-0.5">PragmaMT</span></a><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/docs/"><span class="flex items-center px-1.5 py-0.5">Docs</span></a><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/research/"><span class="flex items-center px-1.5 py-0.5">Research</span></a><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/about/"><span class="flex items-center px-1.5 py-0.5">About</span></a><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/docs/#setup"><span class="flex items-center px-1.5 py-0.5">Get PragmaMT</span></a></div></div>
+</nav>
+<nav id="side-menu" class="side" aria-label="On this page"><a href="#top">PragmaMT</a><a href="#examples">Examples</a><a href="#languages">Languages</a><a href="#limits">Limits</a><a href="#training">Training</a><a href="#files">Files</a></nav>
+<main id="main">
+
+<section id="top" class="relative">
+ <div class="gutter page-head">
+  <p class="hud-label flex items-center gap-2.5 text-muted"><span class="inline-block h-1.5 w-1.5 rounded-full bg-accent" style="box-shadow:0 0 8px var(--accent)"></span>Version 0.1, an early release</p>
+  <div class="page-title-box mt-6"><h1 class="page-title" data-side-title>PragmaMT</h1></div>
+  <p class="mt-6 max-w-3xl text-lg leading-snug text-ink sm:text-xl">A small translation model for the way people really text.</p>
+  <p class="mt-3 max-w-3xl leading-relaxed text-muted">It turns messages in ten languages into English, and it's best at Telugu typed in English letters. It's free, and it runs on your own computer, so your messages stay there.</p>
+  <div class="mt-8 flex flex-col gap-3 max-sm:w-full max-sm:*:w-full sm:flex-row sm:flex-wrap"><a href="https://huggingface.co/ArvritaLabs/PragmaMT-4B-v0.1-GGUF" class="inline-flex w-fit items-center justify-center gap-2 rounded-none font-mono font-bold uppercase tracking-[0.12em] whitespace-nowrap text-xs duration-150 bg-invert-bg text-invert-fg transition-opacity hover:opacity-85 h-12 px-6"><svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-down"/></svg>Download the model</a><a href="/docs/" class="inline-flex w-fit items-center justify-center gap-2 rounded-none font-mono font-bold uppercase tracking-[0.12em] whitespace-nowrap text-xs transition-colors duration-150 invert-block border border-line-strong text-ink hover:border-transparent h-12 px-6">Set it up</a></div><dl class="specs mt-10 max-w-3xl" data-reveal><div><dt>Version</dt><dd>0.1, an early release</dd></div><div><dt>Built on</dt><dd>Qwen3.5-4B</dd></div><div><dt>File</dt><dd>2.8 GB, 4-bit GGUF</dd></div><div><dt>Runs with</dt><dd>llama.cpp</dd></div><div><dt>Translates into</dt><dd>English</dd></div><div><dt>Licence</dt><dd>Apache-2.0</dd></div></dl>
+ </div>
+</section>
+<section id="examples" class="relative border-t border-line"><div class="sticky top-12 z-30 border-y border-line bg-bg/90 backdrop-blur-md"><div class="gutter flex items-center justify-between gap-4 py-3"><p class="hud-label text-muted"><span class="text-faint" aria-hidden="true">01</span><span class="mx-2 text-faint" aria-hidden="true">/</span>Examples</p><p class="hud-label hidden text-faint sm:block">Real output</p></div></div>
+<div class="gutter grid gap-10 py-14 md:py-20 lg:grid-cols-12 lg:gap-16">
+ <div class="lg:col-span-5">
+  <h2 class="h-sec" data-reveal>Real messages, <span class="quiet">as people type them.</span></h2>
+  <p class="mt-5 max-w-xl leading-relaxed text-muted" data-reveal style="--i:1">Each English line is what the file you download wrote back, unedited. None of these messages are in our tests.</p>
+  <p class="mt-5 max-w-xl leading-relaxed text-muted" data-reveal style="--i:2">To translate your own, <a class="link" href="/docs/">set it up</a> on your computer. It takes five steps.</p>
+ </div>
+ <div class="lg:col-span-7 lg:pt-3"><figure class="relative border border-line bg-bg-raised" data-reveal><span class="tick -top-[5px] -left-[5px]"></span><span class="tick -top-[5px] -right-[5px]"></span><span class="tick -bottom-[5px] -left-[5px]"></span><span class="tick -bottom-[5px] -right-[5px]"></span><figcaption class="flex items-center justify-between gap-4 border-b border-line px-5 py-3 sm:px-8"><span class="hud-label text-muted">Real translations</span><span class="hud-label text-faint">Word for word</span></figcaption>
+  <ul><li class="px-5 py-5 sm:px-8"><p class="hud-label text-faint">Telugu, in English letters</p><p class="mt-2 font-display text-lg leading-snug tracking-[-0.01em] text-ink" lang="te-Latn" translate="no">nenu repu office ki raalenu, konchem fever ga undi</p><p class="mt-1 text-accent-ink">I can't come to office tomorrow, I have a little fever.</p></li><li class="border-t border-line px-5 py-5 sm:px-8"><p class="hud-label text-faint">Hindi, in English letters</p><p class="mt-2 font-display text-lg leading-snug tracking-[-0.01em] text-ink" lang="hi-Latn" translate="no">mummy ne bola ghar jaldi aana</p><p class="mt-1 text-accent-ink">mummy said to come home early</p></li><li class="border-t border-line px-5 py-5 sm:px-8"><p class="hud-label text-faint">Russian</p><p class="mt-2 font-display text-lg leading-snug tracking-[-0.01em] text-ink" lang="ru" translate="no">Я завтра не приду.</p><p class="mt-1 text-accent-ink">I won't come tomorrow.</p></li><li class="border-t border-line px-5 py-5 sm:px-8"><p class="hud-label text-faint">Spanish</p><p class="mt-2 font-display text-lg leading-snug tracking-[-0.01em] text-ink" lang="es" translate="no">Hoy no puedo, mejor mañana.</p><p class="mt-1 text-accent-ink">I can't do it today, let's do it tomorrow.</p></li><li class="border-t border-line px-5 py-5 sm:px-8"><p class="hud-label text-faint">Telugu, in English letters</p><p class="mt-2 font-display text-lg leading-snug tracking-[-0.01em] text-ink" lang="te-Latn" translate="no">nuvvu cheppindi naaku artham kaaledu 😅</p><p class="mt-1 text-accent-ink">I didn't understand what you said 😅</p></li></ul></figure></div>
+</div></section>
+<section id="languages" class="relative border-t border-line"><div class="sticky top-12 z-30 border-y border-line bg-bg/90 backdrop-blur-md"><div class="gutter flex items-center justify-between gap-4 py-3"><p class="hud-label text-muted"><span class="text-faint" aria-hidden="true">02</span><span class="mx-2 text-faint" aria-hidden="true">/</span>Languages</p><p class="hud-label hidden text-faint sm:block">Into English only</p></div></div>
+<div class="gutter py-14 md:py-20">
+ <h2 class="h-sec max-w-3xl" data-reveal>What it reads, <span class="quiet">and how well.</span></h2>
+ <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted" data-reveal style="--i:1">Compared with Qwen3.5-4B, the model it's built on. The numbers are COMET-22 scores, from 0 to 100.</p>
+ <ul class="rows mt-10 max-w-5xl"><li data-reveal style="--i:0"><p class="step-no">Its strength</p><div><h3 class="h-sub">Telugu in English letters</h3><p class="mt-2 max-w-2xl leading-relaxed text-muted">Tenglish. On 100 chat messages it scores 83.6, against 74.9 for Qwen3.5-4B, the model it's built on.</p></div></li><li data-reveal style="--i:1"><p class="step-no">Also reads</p><div><h3 class="h-sub">Hindi in English letters</h3><p class="mt-2 max-w-2xl leading-relaxed text-muted">Hinglish. We've tested it less, and we don't have a score we trust yet.</p></div></li><li data-reveal style="--i:2"><p class="step-no">About level</p><div><h3 class="h-sub">Ten languages, written the usual way</h3><p class="mt-2 max-w-2xl leading-relaxed text-muted">Arabic, Chinese, French, Hindi, Japanese, Korean, Portuguese, Russian, Spanish and Telugu. On WMT24++ it averages 82.5, against 82.4 for Qwen3.5-4B.</p></div></li></ul>
+ <p class="mt-6 text-muted" data-reveal><a class="link" href="/research/">All the scores</a>, with the other models we tested.</p>
+</div></section>
+<section id="limits" class="relative border-t border-line"><div class="sticky top-12 z-30 border-y border-line bg-bg/90 backdrop-blur-md"><div class="gutter flex items-center justify-between gap-4 py-3"><p class="hud-label text-muted"><span class="text-faint" aria-hidden="true">03</span><span class="mx-2 text-faint" aria-hidden="true">/</span>Limits</p><p class="hud-label hidden text-faint sm:block">Know them first</p></div></div>
+<div class="gutter grid gap-10 py-14 md:py-20 lg:grid-cols-12 lg:gap-16">
+ <div class="lg:col-span-5">
+  <h2 class="h-sec" data-reveal>Where it goes wrong.</h2>
+  <p class="mt-5 max-w-xl leading-relaxed text-muted" data-reveal style="--i:1">It's an early release. Don't rely on it for medical, legal or safety messages, and check anything important with a person who speaks the language.</p>
+  <ul class="dash-list mt-6 max-w-xl leading-relaxed text-muted"><li>It sometimes loses a "not", which flips what a message means.</li><li>It can get a name, date or number wrong.</li><li>It only translates into English.</li><li>It's made for messages and short paragraphs. Longer text gets cut off, and our tool tells you when that happens.</li><li>It reads text only: no voice, no pictures.</li></ul>
+ </div>
+ <div class="lg:col-span-7 lg:pt-3"><figure class="relative border border-line bg-bg-raised" data-reveal><span class="tick -top-[5px] -left-[5px]"></span><span class="tick -top-[5px] -right-[5px]"></span><span class="tick -bottom-[5px] -left-[5px]"></span><span class="tick -bottom-[5px] -right-[5px]"></span><figcaption class="flex items-center justify-between gap-4 border-b border-line px-5 py-3 sm:px-8"><span class="hud-label text-muted">A real mistake</span><span class="hud-label text-faint">Version 0.1</span></figcaption><div class="px-5 py-6 sm:px-8"><p class="hud-label text-faint">Telugu, in English letters</p><p class="mt-2 font-display text-lg leading-snug tracking-[-0.01em] text-ink" lang="te-Latn" translate="no">intiki vellaka call chestha</p><p class="mt-1 text-muted">Call home</p><p class="mt-3 text-sm leading-snug text-ink">It got this one wrong. It should say: I'll call after I get home.</p></div></figure></div>
+</div></section>
+<section id="training" class="relative border-t border-line"><div class="sticky top-12 z-30 border-y border-line bg-bg/90 backdrop-blur-md"><div class="gutter flex items-center justify-between gap-4 py-3"><p class="hud-label text-muted"><span class="text-faint" aria-hidden="true">04</span><span class="mx-2 text-faint" aria-hidden="true">/</span>How it was made</p><p class="hud-label hidden text-faint sm:block">Four steps</p></div></div>
+<div class="gutter py-14 md:py-20">
+ <h2 class="h-sec max-w-3xl" data-reveal>How we made it.</h2>
+ <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted" data-reveal style="--i:1">PragmaMT is Qwen3.5-4B with extra training. The training data and its licences are on the <a class="link" href="/licences/#data">licences page</a>.</p>
+</div>
+<div class="side-room"><ol class="cols cols-4 border-t border-line"><li class="p-6 md:p-8"><div data-reveal style="--i:0"><p class="hud-label text-faint">Step 1</p><h3 class="h-sub mt-6">Start from Qwen3.5-4B</h3><p class="mt-2 leading-relaxed text-muted">An open model from Alibaba's Qwen team, under Apache-2.0.</p></div></li><li class="p-6 md:p-8"><div data-reveal style="--i:1"><p class="hud-label text-faint">Step 2</p><h3 class="h-sub mt-6">Teach it to translate</h3><p class="mt-2 leading-relaxed text-muted">About 160,000 translation examples, trained with LoRA, a light way to adjust a big model.</p></div></li><li class="p-6 md:p-8"><div data-reveal style="--i:2"><p class="hud-label text-faint">Step 3</p><h3 class="h-sub mt-6">Teach it what not to do</h3><p class="mt-2 leading-relaxed text-muted">Pairs of right and wrong translations, so it loses fewer negations.</p></div></li><li class="p-6 md:p-8"><div data-reveal style="--i:3"><p class="hud-label text-faint">Step 4</p><h3 class="h-sub mt-6">Mix and shrink</h3><p class="mt-2 leading-relaxed text-muted">A weighted mix of two of our trained versions, squeezed to 4 bits: 2.8 GB.</p></div></li></ol></div></section>
+<section id="files" class="relative border-t border-line"><div class="sticky top-12 z-30 border-y border-line bg-bg/90 backdrop-blur-md"><div class="gutter flex items-center justify-between gap-4 py-3"><p class="hud-label text-muted"><span class="text-faint" aria-hidden="true">05</span><span class="mx-2 text-faint" aria-hidden="true">/</span>Files</p><p class="hud-label hidden text-faint sm:block">On Hugging Face</p></div></div>
+<div class="gutter py-14 md:py-20">
+ <h2 class="h-sec max-w-3xl" data-reveal>Get the file.</h2>
+ <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted" data-reveal style="--i:1">One file, for <a class="link" href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>. The <a class="link" href="/docs/">docs</a> show how to run it, and how to use it from other apps.</p>
+ <div class="table-box mt-10" data-reveal><table class="data-table stack">
+  <thead><tr><th scope="col">File</th><th scope="col">Size</th><th scope="col">SHA-256</th></tr></thead>
+  <tbody><tr><th scope="row"><a href="https://huggingface.co/ArvritaLabs/PragmaMT-4B-v0.1-GGUF">PragmaMT-4B-v0.1-Q4_K_M.gguf</a></th><td data-label="Size">2.78 GB</td><td data-label="SHA-256"><span class="code hash">23ea930edeeb44c5b80ae85dd3e75184cd25ffe1f8c8f2e68beb995c654a80bf</span></td></tr></tbody>
+ </table></div>
+ <div class="table-box mt-6" data-reveal><table class="data-table stack">
+  <thead><tr><th scope="col">Version</th><th scope="col">Released</th><th scope="col">What changed</th></tr></thead>
+  <tbody><tr><th scope="row">0.1</th><td data-label="Released">December 2026</td><td data-label="What changed">First release.</td></tr></tbody>
+ </table></div>
+</div></section>
+</main>
+
+<footer class="border-t border-line">
+ <div class="side-room"><div class="foot-grid">
+  <div class="footer-brand"><a class="inline-flex items-center hover:opacity-70" href="/" aria-label="Arvrita home"><svg class="h-10 w-auto" viewBox="0 0 809.44 200" aria-hidden="true" focusable="false"><g transform="translate(-31 -28)"><g><g><rect fill="var(--logo-bar)" x="31" y="194.67" width="6" height="33.33" rx="3"/><rect fill="var(--logo-bar)" x="45" y="161.33" width="7" height="66.67" rx="3.5"/><rect fill="var(--logo-bar)" x="59" y="128" width="8" height="85.71" rx="4"/><rect fill="var(--logo-bar)" x="73" y="94.67" width="9" height="83.33" rx="4.5"/><rect fill="var(--logo-bar)" x="87" y="61.33" width="10" height="80.95" rx="5"/></g><path fill="var(--logo-solid)" d="M101 28 H141 L225 228 H181 L121 85.14 L101 132.76 Z"/></g><g transform="translate(285 78) scale(1)"><path fill="var(--logo-word)" fill-rule="evenodd" d="M0 100 L38 0 H58 L96 100 H76 L69.16 82 H26.84 L20 100 Z M32.92 66 L48 26.32 L63.08 66 Z M108 0 H148 A28 28 0 0 1 159.12 53.7 L176.72 100 H156.72 L140 56 H126 V100 H108 Z M126 16 H148 A12 12 0 0 1 148 40 H126 Z M182.72 0 H202.72 L230.72 73.68 L258.72 0 H278.72 L240.72 100 H220.72 Z M288.72 0 H328.72 A28 28 0 0 1 339.84 53.7 L357.44 100 H337.44 L320.72 56 H306.72 V100 H288.72 Z M306.72 16 H328.72 A12 12 0 0 1 328.72 40 H306.72 Z M369.44 0 H387.44 V100 H369.44 Z M399.44 0 H479.44 V16 H448.44 V100 H430.44 V16 H399.44 Z M459.44 100 L497.44 0 H517.44 L555.44 100 H535.44 L528.6 82 H486.28 L479.44 100 Z M492.36 66 L507.44 26.32 L522.52 66 Z"/></g></g></svg></a><p class="mt-4 max-w-xs leading-relaxed text-muted">The Science of Human Expression</p>
+   <a href="mailto:support@arvrita.com" class="mt-4 inline-block text-muted hover:text-ink">support@arvrita.com</a></div>
+  <nav aria-label="PragmaMT" class="foot-col"><p class="hud-label text-faint">PragmaMT</p><ul class="mt-4 flex flex-col gap-2.5"><li><a class="text-muted hover:text-ink" href="/model/">Overview</a></li><li><a class="text-muted hover:text-ink" href="/try/">Try it</a></li><li><a class="text-muted hover:text-ink" href="/docs/">Docs</a></li><li><a class="text-muted hover:text-ink" href="/research/">Research</a></li></ul></nav>
+  <nav aria-label="Open source" class="foot-col"><p class="hud-label text-faint">Open source</p><ul class="mt-4 flex flex-col gap-2.5"><li><a class="text-muted hover:text-ink" href="https://huggingface.co/ArvritaLabs">Hugging Face</a></li><li><a class="text-muted hover:text-ink" href="https://github.com/Arvrita">GitHub</a></li><li><a class="text-muted hover:text-ink" href="/licences/">Licences</a></li></ul></nav>
+  <nav aria-label="Company" class="foot-col"><p class="hud-label text-faint">Company</p><ul class="mt-4 flex flex-col gap-2.5"><li><a class="text-muted hover:text-ink" href="/about/">About</a></li><li><a class="text-muted hover:text-ink" href="/about/#contact">Contact</a></li><li><a class="text-muted hover:text-ink" href="/privacy/">Privacy</a></li><li><a class="text-muted hover:text-ink" href="/terms/">Terms</a></li></ul></nav>
+ </div></div>
+ <div class="gutter border-t border-line py-4"><p class="hud-label text-faint">© 2026 Arvrita</p></div>
+</footer>
+<script src="/motion.js" defer></script>
+<script src="/app.js" defer></script>
+<script src="/side.js" defer></script>
+</body>
+</html>

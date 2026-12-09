@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up PragmaMT | Arvrita</title>
+<meta name="description" content="Run PragmaMT on your own computer with llama.cpp, then translate from the terminal, from Python or from another app.">
+<link rel="canonical" href="https://arvrita.com/docs/">
+<meta property="og:title" content="Set up PragmaMT | Arvrita">
+<meta property="og:description" content="Run PragmaMT on your own computer with llama.cpp, then translate from the terminal, from Python or from another app.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arvrita">
+<meta property="og:url" content="https://arvrita.com/docs/">
+<meta property="og:image" content="https://arvrita.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arvrita.com/og-image.png">
+<meta name="theme-color" content="#0d0e10">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/styles.css">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
+</head>
+<body class="antialiased">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</symbol><symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 5v14" />
+  <path d="m19 12-7 7-7-7" />
+</symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" />
+</symbol><symbol id="i-git-branch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M15 6a9 9 0 0 0-9 9V3" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+</symbol><symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 9 6 6 6-6" />
+</symbol></defs></svg>
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100] focus:bg-invert-bg focus:px-3 focus:py-2 focus:text-invert-fg">Skip to content</a>
+
+<nav id="site-nav" aria-label="Main" class="sticky top-0 left-0 z-50 w-full border-b border-line bg-bg/90 backdrop-blur-sm">
+ <div class="flex h-12 items-stretch justify-between">
+  <div class="flex min-w-0 items-stretch">
+   <a class="flex items-center gap-2.5 border-r border-line px-4 hover:opacity-70 sm:px-5" href="/" aria-label="Arvrita home"><svg class="h-7 w-auto" viewBox="0 0 809.44 200" aria-hidden="true" focusable="false"><g transform="translate(-31 -28)"><g><g><rect fill="var(--logo-bar)" x="32" y="192.29" width="12" height="35.71" rx="6"/><rect fill="var(--logo-bar)" x="54" y="139.9" width="14" height="71.43" rx="7"/><rect fill="var(--logo-bar)" x="77" y="85.14" width="16" height="66.67" rx="8"/></g><path fill="var(--logo-solid)" d="M101 28 H141 L225 228 H181 L121 85.14 L101 132.76 Z"/></g><g transform="translate(285 78) scale(1)"><path fill="var(--logo-word)" fill-rule="evenodd" d="M0 100 L38 0 H58 L96 100 H76 L69.16 82 H26.84 L20 100 Z M32.92 66 L48 26.32 L63.08 66 Z M108 0 H148 A28 28 0 0 1 159.12 53.7 L176.72 100 H156.72 L140 56 H126 V100 H108 Z M126 16 H148 A12 12 0 0 1 148 40 H126 Z M182.72 0 H202.72 L230.72 73.68 L258.72 0 H278.72 L240.72 100 H220.72 Z M288.72 0 H328.72 A28 28 0 0 1 339.84 53.7 L357.44 100 H337.44 L320.72 56 H306.72 V100 H288.72 Z M306.72 16 H328.72 A12 12 0 0 1 328.72 40 H306.72 Z M369.44 0 H387.44 V100 H369.44 Z M399.44 0 H479.44 V16 H448.44 V100 H430.44 V16 H399.44 Z M459.44 100 L497.44 0 H517.44 L555.44 100 H535.44 L528.6 82 H486.28 L479.44 100 Z M492.36 66 L507.44 26.32 L522.52 66 Z"/></g></g></svg></a>
+   <ul class="hidden h-full items-stretch lg:flex"><li class="flex items-stretch"><a class="nav-link group flex h-full items-center px-2.5 hud-label whitespace-nowrap text-muted hover:text-ink" href="/model/"><span class="flex items-center gap-1.5 px-1.5 py-0.5 group-hover:bg-invert-bg group-hover:text-invert-fg">PragmaMT</span></a></li><li class="flex items-stretch"><a class="nav-link group flex h-full items-center px-2.5 hud-label whitespace-nowrap text-muted hover:text-ink" href="/docs/" aria-current="page"><span class="flex items-center gap-1.5 px-1.5 py-0.5 group-hover:bg-invert-bg group-hover:text-invert-fg">Docs</span></a></li><li class="flex items-stretch"><a class="nav-link group flex h-full items-center px-2.5 hud-label whitespace-nowrap text-muted hover:text-ink" href="/research/"><span class="flex items-center gap-1.5 px-1.5 py-0.5 group-hover:bg-invert-bg group-hover:text-invert-fg">Research</span></a></li><li class="flex items-stretch"><a class="nav-link group flex h-full items-center px-2.5 hud-label whitespace-nowrap text-muted hover:text-ink" href="/about/"><span class="flex items-center gap-1.5 px-1.5 py-0.5 group-hover:bg-invert-bg group-hover:text-invert-fg">About</span></a></li></ul>
+  </div>
+  <div class="flex shrink-0 items-stretch">
+   <button type="button" data-theme-toggle aria-label="Switch to light theme" class="invert-block flex items-center justify-center text-muted hover:text-invert-fg w-12 border-l border-line"><span data-theme-icon><svg class="h-4 w-4" aria-hidden="true"><use href="#i-sun"/></svg></span></button>
+   <a href="/docs/#setup" class="nav-try inline-flex w-fit items-center justify-center gap-2 rounded-none font-mono font-bold uppercase tracking-[0.12em] whitespace-nowrap text-xs duration-150 bg-invert-bg text-invert-fg transition-opacity hover:opacity-85 h-full border-l border-line px-5">Get PragmaMT</a>
+   <div class="flex items-stretch lg:hidden"><button id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="flex w-12 items-center justify-center border-l border-line text-muted hover:bg-invert-bg hover:text-invert-fg"><span class="sr-only">Menu</span><svg class="h-5 w-5" aria-hidden="true"><use href="#i-menu"/></svg></button></div>
+  </div>
+ </div>
+ <div id="mobile-menu" hidden class="border-t border-line lg:hidden"><div class="flex flex-col"><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/model/"><span class="flex items-center px-1.5 py-0.5">PragmaMT</span></a><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/docs/" aria-current="page"><span class="flex items-center px-1.5 py-0.5">Docs</span></a><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/research/"><span class="flex items-center px-1.5 py-0.5">Research</span></a><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/about/"><span class="flex items-center px-1.5 py-0.5">About</span></a><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/docs/#setup"><span class="flex items-center px-1.5 py-0.5">Get PragmaMT</span></a></div></div>
+</nav>
+<nav id="side-menu" class="side" aria-label="On this page"><a href="#top">Docs</a><a href="#setup">Setup</a><a href="#languages">Languages</a><a href="#python">Python</a><a href="#apps">Apps</a><a href="#script">Script</a><a href="#help">Help</a></nav>
+<main id="main">
+
+<section id="top" class="relative">
+ <div class="gutter page-head">
+  <p class="hud-label flex items-center gap-2.5 text-muted"><span class="inline-block h-1.5 w-1.5 rounded-full bg-accent" style="box-shadow:0 0 8px var(--accent)"></span>Tested on a Mac with Apple silicon</p>
+  <div class="page-title-box mt-6"><h1 class="page-title" data-side-title>Docs</h1></div>
+  <p class="mt-6 max-w-3xl text-lg leading-snug text-ink sm:text-xl">Set up PragmaMT on your own computer, then translate from the terminal, from Python or from another app.</p>
+  <p class="mt-3 max-w-3xl leading-relaxed text-muted">You need about 3 GB of free space and a little typing in the terminal. After the downloads, it works offline.</p>
+  <div class="mt-8 flex flex-col gap-3 max-sm:w-full max-sm:*:w-full sm:flex-row sm:flex-wrap"><a href="https://huggingface.co/ArvritaLabs/PragmaMT-4B-v0.1-GGUF" class="inline-flex w-fit items-center justify-center gap-2 rounded-none font-mono font-bold uppercase tracking-[0.12em] whitespace-nowrap text-xs duration-150 bg-invert-bg text-invert-fg transition-opacity hover:opacity-85 h-12 px-6"><svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-down"/></svg>Download the model</a><a href="https://github.com/Arvrita/PragmaMT" class="inline-flex w-fit items-center justify-center gap-2 rounded-none font-mono font-bold uppercase tracking-[0.12em] whitespace-nowrap text-xs transition-colors duration-150 invert-block border border-line-strong text-ink hover:border-transparent h-12 px-6"><svg class="h-4 w-4" aria-hidden="true"><use href="#i-git-branch"/></svg>Code on GitHub</a></div>
+ </div>
+</section>
+<section id="setup" class="relative border-t border-line"><div class="sticky top-12 z-30 border-y border-line bg-bg/90 backdrop-blur-md"><div class="gutter flex items-center justify-between gap-4 py-3"><h2 class="hud-label text-muted"><span class="text-faint" aria-hidden="true">01</span><span class="mx-2 text-faint" aria-hidden="true">/</span>Set it up</h2><p class="hud-label hidden text-faint sm:block">Five steps</p></div></div>
+<div class="gutter py-14 md:py-20"><ol class="rows max-w-5xl"><li><p class="step-no">Step 1</p><div class="prose"><h3 class="h-sub">Install llama.cpp</h3><p>It's a free program that runs AI models on your computer. On a Mac, <a class="link" href="https://brew.sh">Homebrew</a> can install it:</p><code class="cmd" translate="no">brew install llama.cpp</code><p>On Windows or Linux, follow the install guide on <a class="link" href="https://github.com/ggml-org/llama.cpp">llama.cpp's GitHub page</a>.</p></div></li><li><p class="step-no">Step 2</p><div class="prose"><h3 class="h-sub">Download the model</h3><p>Get <code translate="no">PragmaMT-4B-v0.1-Q4_K_M.gguf</code> (2.8 GB) from <a class="link" href="https://huggingface.co/ArvritaLabs/PragmaMT-4B-v0.1-GGUF">our Hugging Face page</a>. To check the download, run this in its folder:</p><code class="cmd" translate="no">shasum -a 256 PragmaMT-4B-v0.1-Q4_K_M.gguf</code><p>It should print <code translate="no">23ea930edeeb44c5b80ae85dd3e75184cd25ffe1f8c8f2e68beb995c654a80bf</code>.</p></div></li><li><p class="step-no">Step 3</p><div class="prose"><h3 class="h-sub">Start the model</h3><p>From the same folder, start it and leave the window open:</p><code class="cmd" translate="no">llama-server -m PragmaMT-4B-v0.1-Q4_K_M.gguf --jinja --ctx-size 2048</code><p>It's ready when it says it's listening.</p></div></li><li><p class="step-no">Step 4</p><div class="prose"><h3 class="h-sub">Get our code</h3><p>Open a second terminal window and download the code from GitHub:</p><code class="cmd" translate="no">git clone https://github.com/Arvrita/PragmaMT.git &amp;&amp; cd PragmaMT</code><p>There's nothing else to install. It needs Python 3, which Macs come with.</p></div></li><li><p class="step-no">Step 5</p><div class="prose"><h3 class="h-sub">Translate</h3><p>Give it a message and say what language it's in:</p><code class="cmd" translate="no">python3 pragmamt.py &quot;nenu repu office ki raalenu, konchem fever ga undi&quot; --from tenglish</code><p>It prints: I can't come to office tomorrow, I have a little fever.</p></div></li></ol></div></section>
+<section id="languages" class="relative border-t border-line"><div class="sticky top-12 z-30 border-y border-line bg-bg/90 backdrop-blur-md"><div class="gutter flex items-center justify-between gap-4 py-3"><h2 class="hud-label text-muted"><span class="text-faint" aria-hidden="true">02</span><span class="mx-2 text-faint" aria-hidden="true">/</span>Languages</h2><p class="hud-label hidden text-faint sm:block">For --from</p></div></div>
+<div class="gutter py-14 md:py-20">
+ <p class="max-w-2xl leading-relaxed text-muted">Pick the language the message is in. The translation is always English. If you use another app, put the name from the last column into the system prompt.</p>
+ <div class="table-box mt-8 max-w-5xl"><table class="data-table stack">
+  <thead><tr><th scope="col">You type</th><th scope="col">--from</th><th scope="col">Name in the system prompt</th></tr></thead>
+  <tbody><tr><th scope="row">Telugu in English letters (Tenglish)</th><td data-label="--from"><span class="code">tenglish</span></td><td data-label="System prompt">Tenglish (Romanized Telugu mixed with English)</td></tr><tr><th scope="row">Hindi in English letters (Hinglish)</th><td data-label="--from"><span class="code">hinglish</span></td><td data-label="System prompt">Hinglish (Romanized Hindi mixed with English)</td></tr><tr><th scope="row">Telugu</th><td data-label="--from"><span class="code">telugu</span></td><td data-label="System prompt">Telugu</td></tr><tr><th scope="row">Hindi</th><td data-label="--from"><span class="code">hindi</span></td><td data-label="System prompt">Hindi</td></tr><tr><th scope="row">Arabic</th><td data-label="--from"><span class="code">arabic</span></td><td data-label="System prompt">Arabic</td></tr><tr><th scope="row">Chinese</th><td data-label="--from"><span class="code">chinese</span></td><td data-label="System prompt">Mandarin Chinese</td></tr><tr><th scope="row">French</th><td data-label="--from"><span class="code">french</span></td><td data-label="System prompt">French</td></tr><tr><th scope="row">Japanese</th><td data-label="--from"><span class="code">japanese</span></td><td data-label="System prompt">Japanese</td></tr><tr><th scope="row">Korean</th><td data-label="--from"><span class="code">korean</span></td><td data-label="System prompt">Korean</td></tr><tr><th scope="row">Portuguese</th><td data-label="--from"><span class="code">portuguese</span></td><td data-label="System prompt">Portuguese</td></tr><tr><th scope="row">Russian</th><td data-label="--from"><span class="code">russian</span></td><td data-label="System prompt">Russian</td></tr><tr><th scope="row">Spanish</th><td data-label="--from"><span class="code">spanish</span></td><td data-label="System prompt">Spanish</td></tr></tbody>
+ </table></div>
+</div></section>
+<section id="python" class="relative border-t border-line"><div class="sticky top-12 z-30 border-y border-line bg-bg/90 backdrop-blur-md"><div class="gutter flex items-center justify-between gap-4 py-3"><h2 class="hud-label text-muted"><span class="text-faint" aria-hidden="true">03</span><span class="mx-2 text-faint" aria-hidden="true">/</span>From Python</h2><p class="hud-label hidden text-faint sm:block">Same folder</p></div></div><div class="gutter py-14 md:py-20"><div class="prose">
+<p><code translate="no">pragmamt.py</code> works as a module too. <code translate="no">translate()</code> gives back the English, and whether it was cut off:</p>
+<pre class="cmd" translate="no">from pragmamt import translate
+
+english, cut_off = translate(&quot;kal main nahi aa paunga yaar&quot;, &quot;hinglish&quot;)</pre>
+<p>The second argument takes the same names as <code translate="no">--from</code>. If llama-server runs somewhere else, pass <code translate="no">url=&quot;http://127.0.0.1:8081&quot;</code>.</p></div></div></section>
+<section id="apps" class="relative border-t border-line"><div class="sticky top-12 z-30 border-y border-line bg-bg/90 backdrop-blur-md"><div class="gutter flex items-center justify-between gap-4 py-3"><h2 class="hud-label text-muted"><span class="text-faint" aria-hidden="true">04</span><span class="mx-2 text-faint" aria-hidden="true">/</span>Other apps</h2><p class="hud-label hidden text-faint sm:block">Any chat API</p></div></div><div class="gutter py-14 md:py-20"><div class="prose">
+<p>llama-server speaks the same chat API as many other tools, so any app that can talk to it can use PragmaMT. Set three things:</p>
+<ul><li><strong>Thinking off.</strong> With llama-server, send <code translate="no">&quot;chat_template_kwargs&quot;: {&quot;enable_thinking&quot;: false}</code>.</li><li><strong>Temperature 0.</strong></li><li><strong>This system prompt</strong>, with the language's name from the <a class="link" href="#languages">table above</a>:</li></ul>
+<pre class="cmd" translate="no">Translate Tenglish (Romanized Telugu mixed with English) into English. Preserve meaning, tone, names, numbers, and emoji. Return only the translation.</pre>
+<p>Keep the wording as it is. It's what the model was trained on, and other wordings give worse translations.</p>
+<p>For example, with curl:</p>
+<pre class="cmd" translate="no">curl http://127.0.0.1:8080/v1/chat/completions \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;temperature&quot;: 0, &quot;chat_template_kwargs&quot;: {&quot;enable_thinking&quot;: false},
+       &quot;messages&quot;: [
+         {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;Translate Hinglish (Romanized Hindi mixed with English) into English. Preserve meaning, tone, names, numbers, and emoji. Return only the translation.&quot;},
+         {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;kal main nahi aa paunga yaar&quot;}]}'</pre></div></div></section>
+<section id="script" class="relative border-t border-line"><div class="sticky top-12 z-30 border-y border-line bg-bg/90 backdrop-blur-md"><div class="gutter flex items-center justify-between gap-4 py-3"><h2 class="hud-label text-muted"><span class="text-faint" aria-hidden="true">05</span><span class="mx-2 text-faint" aria-hidden="true">/</span>Telugu script first</h2><p class="hud-label hidden text-faint sm:block">Optional</p></div></div><div class="gutter py-14 md:py-20"><div class="prose">
+<p><a class="link" href="https://github.com/AI4Bharat/IndicXlit">IndicXlit</a> can rewrite Tenglish in Telugu script before the model reads it. On our 100 chat messages, that lifts PragmaMT from 83.6 to 86.4. Plain Qwen3.5-4B gains even more (74.9 to 87.2), so with this step the two are about level.</p>
+<p>It needs its own Python 3.10 setup. With <a class="link" href="https://docs.astral.sh/uv/">uv</a>, from the PragmaMT folder:</p>
+<pre class="cmd" translate="no">uv venv --python 3.10 converter
+uv pip install --python converter/bin/python --no-deps -r converter-requirements.txt
+uv pip install --python converter/bin/python --no-deps --no-build-isolation &quot;git+https://github.com/facebookresearch/fairseq@v0.12.2&quot;</pre>
+<p>Then add <code translate="no">--converter</code>:</p>
+<pre class="cmd" translate="no">python3 pragmamt.py &quot;nenu repu office ki raalenu&quot; --from tenglish --converter converter/bin/python</pre>
+<p>The first run downloads IndicXlit's model. We've only set this up on one Mac, so the steps may need a tweak on yours.</p></div></div></section>
+<section id="help" class="relative border-t border-line"><div class="sticky top-12 z-30 border-y border-line bg-bg/90 backdrop-blur-md"><div class="gutter flex items-center justify-between gap-4 py-3"><h2 class="hud-label text-muted"><span class="text-faint" aria-hidden="true">06</span><span class="mx-2 text-faint" aria-hidden="true">/</span>Help</h2><p class="hud-label hidden text-faint sm:block">Common problems</p></div></div>
+<div class="gutter py-14 md:py-20"><div class="faq max-w-3xl"><details><summary>It says no model is running<svg class="h-4 w-4" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="answer prose"><p>Start llama-server first (step 3) and leave that window open. If it runs on another port, add <code translate="no">--url</code>, for example <code translate="no">--url http://127.0.0.1:8081</code>.</p></div></details><details><summary>It says the translation is cut off<svg class="h-4 w-4" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="answer prose"><p>PragmaMT is made for messages and short paragraphs. Translate long text in smaller pieces.</p></div></details><details><summary>It says the model refused the text<svg class="h-4 w-4" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="answer prose"><p>The text is probably too long for <code translate="no">--ctx-size 2048</code>. Try a shorter piece.</p></div></details><details><summary>Does it work on Windows or Linux?<svg class="h-4 w-4" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="answer prose"><p>llama.cpp runs on both, and pragmamt.py only needs Python 3. We've only tested on a Mac with Apple silicon, so tell us how it goes.</p></div></details><details><summary>Does it need the internet?<svg class="h-4 w-4" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="answer prose"><p>Only for the downloads. After that, everything runs on your computer. The optional Telugu-script converter downloads its own model the first time you use it.</p></div></details><details><summary>Something else?<svg class="h-4 w-4" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="answer prose"><p>Open an issue on <a class="link" href="https://github.com/Arvrita/PragmaMT/issues">GitHub</a>, or email <a class="link" href="mailto:support@arvrita.com">support@arvrita.com</a>. Leave out anything private.</p></div></details></div></div></section>
+</main>
+
+<footer class="border-t border-line">
+ <div class="side-room"><div class="foot-grid">
+  <div class="footer-brand"><a class="inline-flex items-center hover:opacity-70" href="/" aria-label="Arvrita home"><svg class="h-10 w-auto" viewBox="0 0 809.44 200" aria-hidden="true" focusable="false"><g transform="translate(-31 -28)"><g><g><rect fill="var(--logo-bar)" x="31" y="194.67" width="6" height="33.33" rx="3"/><rect fill="var(--logo-bar)" x="45" y="161.33" width="7" height="66.67" rx="3.5"/><rect fill="var(--logo-bar)" x="59" y="128" width="8" height="85.71" rx="4"/><rect fill="var(--logo-bar)" x="73" y="94.67" width="9" height="83.33" rx="4.5"/><rect fill="var(--logo-bar)" x="87" y="61.33" width="10" height="80.95" rx="5"/></g><path fill="var(--logo-solid)" d="M101 28 H141 L225 228 H181 L121 85.14 L101 132.76 Z"/></g><g transform="translate(285 78) scale(1)"><path fill="var(--logo-word)" fill-rule="evenodd" d="M0 100 L38 0 H58 L96 100 H76 L69.16 82 H26.84 L20 100 Z M32.92 66 L48 26.32 L63.08 66 Z M108 0 H148 A28 28 0 0 1 159.12 53.7 L176.72 100 H156.72 L140 56 H126 V100 H108 Z M126 16 H148 A12 12 0 0 1 148 40 H126 Z M182.72 0 H202.72 L230.72 73.68 L258.72 0 H278.72 L240.72 100 H220.72 Z M288.72 0 H328.72 A28 28 0 0 1 339.84 53.7 L357.44 100 H337.44 L320.72 56 H306.72 V100 H288.72 Z M306.72 16 H328.72 A12 12 0 0 1 328.72 40 H306.72 Z M369.44 0 H387.44 V100 H369.44 Z M399.44 0 H479.44 V16 H448.44 V100 H430.44 V16 H399.44 Z M459.44 100 L497.44 0 H517.44 L555.44 100 H535.44 L528.6 82 H486.28 L479.44 100 Z M492.36 66 L507.44 26.32 L522.52 66 Z"/></g></g></svg></a><p class="mt-4 max-w-xs leading-relaxed text-muted">The Science of Human Expression</p>
+   <a href="mailto:support@arvrita.com" class="mt-4 inline-block text-muted hover:text-ink">support@arvrita.com</a></div>
+  <nav aria-label="PragmaMT" class="foot-col"><p class="hud-label text-faint">PragmaMT</p><ul class="mt-4 flex flex-col gap-2.5"><li><a class="text-muted hover:text-ink" href="/model/">Overview</a></li><li><a class="text-muted hover:text-ink" href="/try/">Try it</a></li><li><a class="text-muted hover:text-ink" href="/docs/">Docs</a></li><li><a class="text-muted hover:text-ink" href="/research/">Research</a></li></ul></nav>
+  <nav aria-label="Open source" class="foot-col"><p class="hud-label text-faint">Open source</p><ul class="mt-4 flex flex-col gap-2.5"><li><a class="text-muted hover:text-ink" href="https://huggingface.co/ArvritaLabs">Hugging Face</a></li><li><a class="text-muted hover:text-ink" href="https://github.com/Arvrita">GitHub</a></li><li><a class="text-muted hover:text-ink" href="/licences/">Licences</a></li></ul></nav>
+  <nav aria-label="Company" class="foot-col"><p class="hud-label text-faint">Company</p><ul class="mt-4 flex flex-col gap-2.5"><li><a class="text-muted hover:text-ink" href="/about/">About</a></li><li><a class="text-muted hover:text-ink" href="/about/#contact">Contact</a></li><li><a class="text-muted hover:text-ink" href="/privacy/">Privacy</a></li><li><a class="text-muted hover:text-ink" href="/terms/">Terms</a></li></ul></nav>
+ </div></div>
+ <div class="gutter border-t border-line py-4"><p class="hud-label text-faint">© 2026 Arvrita</p></div>
+</footer>
+<script src="/motion.js" defer></script>
+<script src="/app.js" defer></script>
+<script src="/side.js" defer></script>
+</body>
+</html>
