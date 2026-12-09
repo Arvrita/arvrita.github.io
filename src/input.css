@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@source "../docs/index.html";
+@source "../docs/app.js";
+@source "../docs/hero.js";
+@source "../docs/side.js";
+
+/* ---------- Fonts (local files; nothing loads from outside) ---------- */
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-display: swap; font-weight: 300 700; src: url("./fonts/space-grotesk.woff2") format("woff2-variations"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-display: swap; font-weight: 100 800; src: url("./fonts/jetbrains-mono.woff2") format("woff2-variations"); }
+@font-face { font-family: "Inter"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("./fonts/inter.woff2") format("woff2-variations"); }
+
+/* ---------- Tailwind theme: expose our tokens as utility names ---------- */
+@theme inline {
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-bg-raised: var(--bg-raised);
+  --color-bg-sunken: var(--bg-sunken);
+  --color-ink: var(--ink);
+  --color-ink-strong: var(--ink-strong);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-invert-bg: var(--invert-bg);
+  --color-invert-fg: var(--invert-fg);
+  --color-teal: var(--teal);
+  --color-coral: var(--coral);
+  --color-violet: var(--violet);
+}
+
+/* ---------- Design tokens ----------
+   Palette A: graphite + amber. Amber means "live": playhead, active states, primary button.
+   Teal / coral / violet are spare colours for telling things apart.
+   --faint and --muted text stays at 4.5:1 or better on every background. */
+:root {
+  --bg: #f3f0e8; --bg-raised: #faf8f2; --bg-sunken: #e9e5da;
+  --ink: #15140f; --ink-strong: #000;
+  --muted: #15140fb8; --faint: #15140f9e;
+  --line: #15140f1f; --line-strong: #15140f4d;
+  --accent: #e08a00; --accent-ink: #965400;
+  /* Logo colours (brand kit). On light, the bars use amber ink: plain amber is only 2.4:1 on paper. */
+  --logo-bar: #b86e00; --logo-solid: #0d0e10; --logo-word: #0d0e10;
+  --invert-bg: #15140f; --invert-fg: #f3f0e8;
+  --teal: #0f9b8c; --coral: #d9482a; --violet: #6a58d6;
+  --grid: #15140f05;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0d0e10; --bg-raised: #131417; --bg-sunken: #08090a;
+  --ink: #ece9e2; --ink-strong: #fffdf7;
+  --muted: #ece9e2b0; --faint: #ece9e28c;
+  --line: #ece9e21f; --line-strong: #ece9e24d;
+  --accent: #ffb02e; --accent-ink: #ffc15a;
+  --logo-bar: #ffb02e; --logo-solid: #ece9e2; --logo-word: #ece9e2;
+  --invert-bg: #ffb02e; --invert-fg: #0d0e10;
+  --teal: #3dd6c4; --coral: #ff6b4a; --violet: #a594ff;
+  --grid: #ece9e205;
+  color-scheme: dark;
+}
+
+/* Motion tokens: one set of durations and curves, used everywhere, so nothing feels out of sync */
+:root {
+  --dur-fast: 0.15s; --dur-base: 0.5s; --dur-slow: 0.9s;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);      /* travel / reveal  (ease-out-expo-like) */
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);   /* morphs / flips   (ease-in-out-cubic-like) */
+  --gutter: clamp(1.25rem, 3.2vw, 3.5rem);
+  --side: 16.75rem; /* room for the moving side menu: the ruler plus its longest name */
+}
+
+/* ---------- Base ---------- */
+html { background: var(--bg); overflow-x: clip; }
+body {
+  position: relative;
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection { background: var(--accent); color: var(--invert-fg); }
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+
+/* The faint grid: one set of fine lines every 32px at about 2%, so it reads as paper, not graph paper.
+   It is attached to the page (not the screen), so it scrolls with the content and never "swims". */
+body::before {
+  content: "";
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: 0 -1px;
+}
+
+html.theme-anim {
+  transition: --bg 0.4s, --bg-raised 0.4s, --bg-sunken 0.4s, --ink 0.4s, --ink-strong 0.4s, --muted 0.4s,
+    --faint 0.4s, --line 0.4s, --line-strong 0.4s, --accent 0.4s, --accent-ink 0.4s, --invert-bg 0.4s, --invert-fg 0.4s;
+}
+html.theme-anim body * { transition-duration: 0s !important; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* ---------- Components ---------- */
+.font-display { font-family: var(--font-display); font-weight: 500; }
+.hud-label { font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.75rem; font-weight: 500; }
+
+/* Page side margins */
+.gutter { padding-inline: var(--gutter); }
+
+/* The moving side menu (side.js). On wide screens the page leaves room for it, so it never sits on top of the text. */
+.side { display: none; }
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  .gutter { padding-right: calc(var(--side) + 1.5rem); }
+  .side-room { padding-right: var(--side); }
+  /* Without motion it's a plain list */
+  .side { position: fixed; right: 1.5rem; bottom: 2.25rem; z-index: 41; display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; }
+  .side a { font-family: var(--font-display); font-weight: 500; color: var(--muted); }
+  .side a:hover { color: var(--ink-strong); }
+  /* With motion, side.js draws the letters and lays these links over them */
+  html[data-side="moving"] .side { inset: 0; display: block; pointer-events: none; }
+  html[data-side="moving"] .side a { position: absolute; overflow: hidden; color: transparent; pointer-events: auto; }
+  html[data-side="moving"] { scrollbar-width: none; }
+  html[data-side="moving"]::-webkit-scrollbar { display: none; }
+}
+/* Smaller windows: the two columns sit closer together, so the menu still fits */
+@media (min-width: 64rem) and (max-width: 75rem) and (hover: hover) and (pointer: fine) {
+  .gutter.grid { column-gap: 2rem; }
+  #pragmamt h2 { font-size: 3.5rem; }
+}
+.side-layer { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
+.side-layer > span { position: absolute; top: 0; left: 0; white-space: pre; font-family: var(--font-display); font-weight: 500; line-height: 1; }
+.side-layer > .wm-letter { height: 0.9em; }
+.ruler { position: absolute; top: 0; right: 0; bottom: 0; width: 60px; overflow: hidden; pointer-events: auto; cursor: crosshair; font-family: var(--font-mono); font-size: 9px; line-height: 1; }
+.ruler-strip { position: absolute; inset: 0 0 auto; }
+.ruler-strip i { position: absolute; right: 0; width: 10px; height: 1px; background: color-mix(in srgb, var(--ink) 40%, transparent); }
+.ruler-strip i[data-time] { width: 20px; background: color-mix(in srgb, var(--ink) 80%, transparent); }
+.ruler-strip i[data-time]::before { content: attr(data-time); position: absolute; top: -4px; right: 24px; font-style: normal; letter-spacing: 0.04em; color: var(--ink); opacity: var(--time, 0.6); }
+.ruler-ghost { position: absolute; inset: 0 0 auto; height: 3px; margin-top: -1.5px; background: var(--ink); opacity: 0; }
+.ruler:hover .ruler-ghost { opacity: 0.2; }
+.ruler-needle { position: absolute; inset: 0 0 auto; height: 1px; background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+.ruler-clock { position: absolute; top: 4px; right: 2px; display: flex; height: 1em; overflow: hidden; letter-spacing: 0.08em; color: var(--accent-ink); }
+.ruler-clock i { font-style: normal; transform: translateY(calc(var(--digit, 0) * -1em)); transition: transform 0.28s var(--ease-out); }
+.ruler-clock b { font-weight: inherit; }
+.near-end .ruler-clock { top: -14px; }
+
+/* Phones: the top bar only has room for the logo, the theme switch and the menu */
+@media (width < 48rem) { .nav-try { display: none; } }
+/* Tablets: the footer's first block takes a full row */
+@media (48rem <= width < 64rem) { .footer-brand { grid-column: 1 / -1; } }
+
+/* A command to copy: one click selects all of it */
+.cmd { display: block; padding: 0.75rem 1rem; border: 1px solid var(--line); background: var(--bg-sunken); color: var(--ink); font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.7; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+
+/* Score bars: the full track is 100, so the lengths are fair */
+.score-bar { margin-top: 0.875rem; height: 0.625rem; background: var(--line); }
+.score-bar > span { display: block; height: 100%; background: var(--faint); border-radius: 0 4px 4px 0; }
+.score-bar-ours > span { background: var(--logo-bar); }
+
+.invert-block { transition: background-color 0.12s linear, color 0.12s linear; }
+.invert-block:hover, .invert-block[data-active="true"] { background: var(--invert-bg); color: var(--invert-fg); }
+
+/* Small corner crosshair marks on visual cards */
+.tick { pointer-events: none; width: 11px; height: 11px; position: absolute; }
+.tick::before, .tick::after { content: ""; background: var(--line-strong); position: absolute; }
+.tick::before { width: 1px; top: 0; bottom: 0; left: 5px; }
+.tick::after { height: 1px; top: 5px; left: 0; right: 0; }
+
+/* Status badge: the dot colour encodes the stage, the text is always the project's own wording */
+.status { --dot: var(--faint); display: inline-flex; align-items: flex-start; gap: 0.6rem; }
+.status::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: 0.32rem; border-radius: 999px; background: var(--dot); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot) 22%, transparent); }
+.status-roadmap { --dot: var(--violet); }
+.status-tested { --dot: var(--teal); }
+.status-alpha { --dot: var(--accent); }
+.status-pre { --dot: var(--coral); }
+
+/* Scroll reveal: same curve and duration for every block; siblings stagger by 60ms via --i */
+html.js [data-reveal] { opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); transition-delay: calc(var(--i, 0) * 60ms); }
+html.js [data-reveal].in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { html.js [data-reveal] { opacity: 1; transform: none; transition: none; } }
+
+/* Anchor jumps (nav, "More", buttons) land just below the sticky 48px nav instead of under it */
+main > section[id] { scroll-margin-top: 3rem; }
+
+/* The wave at the top */
+.viz-canvas { display: block; width: 100%; height: 100%; }
+
+/* The big wordmark: the brand kit's drawn letters. Each box is one letter plus its kerning gap (--w in build.mjs). */
+.wm-letter { position: relative; flex: none; display: block; height: 100%; width: var(--w); }
+.wm-letter svg { position: absolute; left: 0; top: 50%; height: 0.7em; transform: translateY(-50%); overflow: visible; display: block; }
+/* Intro: wordmark letters wait hidden until the intro runs */
+html[data-intro] .wm-letter { opacity: 0; }
