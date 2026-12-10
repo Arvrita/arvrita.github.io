@@ -38,6 +38,47 @@
   };
   radios.forEach((r) => r.addEventListener("change", () => { more.selectedIndex = 0; paintLanguage(); stale(); }));
   more.addEventListener("change", () => { radios.forEach((r) => { r.checked = false; }); paintLanguage(); stale(); });
+  const choose = (lang) => {
+    const radio = radios.find((r) => r.value === lang);
+    radios.forEach((r) => { r.checked = r === radio; });
+    if (radio) more.selectedIndex = 0; else more.value = lang;
+    paintLanguage();
+  };
+
+  // ---- Does the message fit the language? PragmaMT believes the language it's told, so catch the clear mix-ups ----
+  // Telugu or Hindi picked for a message in English letters means Tenglish or Hinglish, and a message in another
+  // language's own script means that language, so switch for the visitor. English letters can't be Korean, Chinese,
+  // Japanese, Arabic or Russian, so explain instead of sending a guess. Tenglish, Hinglish, French, Spanish and
+  // Portuguese all use English letters and can't be told apart this way, so those are left as picked.
+  const SCRIPTS = {
+    telugu: /\p{Script=Telugu}/gu, hindi: /\p{Script=Devanagari}/gu, arabic: /\p{Script=Arabic}/gu,
+    russian: /\p{Script=Cyrillic}/gu, korean: /\p{Script=Hangul}/gu,
+    japanese: /[\p{Script=Hiragana}\p{Script=Katakana}]/gu, chinese: /\p{Script=Han}/gu,
+  };
+  const ENGLISH_LETTERS = /\p{Script=Latin}/u;
+  const TYPED_IN_ENGLISH_LETTERS = new Set(["tenglish", "hinglish", "french", "spanish", "portuguese"]);
+  const IN_ENGLISH_LETTERS = { telugu: "tenglish", hindi: "hinglish" };
+  const NEEDS = {
+    arabic: "Type Arabic in Arabic letters", chinese: "Type Chinese in Chinese characters",
+    japanese: "Type Japanese in Japanese characters", korean: "Type Korean in Korean letters",
+    russian: "Type Russian in Russian letters",
+  };
+  // The language whose own script has the most letters in the message, "english letters" if it has only those, or ""
+  const writtenIn = (words) => {
+    const n = Object.fromEntries(Object.entries(SCRIPTS).map(([lang, re]) => [lang, (words.match(re) || []).length]));
+    if (n.japanese) { n.japanese += n.chinese; n.chinese = 0; } // kana means Japanese, and its kanji count with it
+    const [lang, most] = Object.entries(n).sort((a, b) => b[1] - a[1])[0];
+    return most ? lang : ENGLISH_LETTERS.test(words) ? "english letters" : "";
+  };
+  // Before sending: null if the message fits, { to } for the language to switch to, or { stop } to explain instead
+  const mismatch = (lang, words) => {
+    const script = writtenIn(words);
+    if (!script || script === lang || (lang === "japanese" && script === "chinese")) return null;
+    if (script !== "english letters") return { to: script };
+    if (TYPED_IN_ENGLISH_LETTERS.has(lang)) return null;
+    if (IN_ENGLISH_LETTERS[lang]) return { to: IN_ENGLISH_LETTERS[lang] };
+    return { stop: `That's typed in English letters. ${NEEDS[lang]}, or pick the language you typed.` };
+  };
 
   // ---- The message: the box grows with the text, and the count shows only near the limit ----
   const fit = () => { text.style.height = "auto"; text.style.height = `${text.scrollHeight}px`; };
@@ -72,6 +113,9 @@
     const words = text.value.trim();
     if (!words) { text.focus(); return; }
     if (running) running.abort();
+    const off = mismatch(current().value, words);
+    if (off && off.stop) { fail(off.stop); return; }
+    if (off) choose(off.to);
     const job = (running = new AbortController());
     busy(true);
     hint("Translating…");
