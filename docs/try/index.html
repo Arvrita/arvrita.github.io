@@ -67,71 +67,47 @@
   </div>
   <div class="flex shrink-0 items-stretch">
    <button type="button" data-theme-toggle aria-label="Switch to light theme" class="invert-block flex items-center justify-center text-muted hover:text-invert-fg w-12 border-l border-line"><span data-theme-icon><svg class="h-4 w-4" aria-hidden="true"><use href="#i-sun"/></svg></span></button>
-   <a href="/docs/#setup" class="nav-try inline-flex w-fit items-center justify-center gap-2 rounded-none font-mono font-bold uppercase tracking-[0.12em] whitespace-nowrap text-xs duration-150 bg-invert-bg text-invert-fg transition-opacity hover:opacity-85 h-full border-l border-line px-5">Get PragmaMT</a>
+   <a href="/try/" class="nav-try inline-flex w-fit items-center justify-center gap-2 rounded-none font-mono font-bold uppercase tracking-[0.12em] whitespace-nowrap text-xs duration-150 bg-invert-bg text-invert-fg transition-opacity hover:opacity-85 h-full border-l border-line px-5" aria-current="page">Try PragmaMT</a>
    <div class="flex items-stretch lg:hidden"><button id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="flex w-12 items-center justify-center border-l border-line text-muted hover:bg-invert-bg hover:text-invert-fg"><span class="sr-only">Menu</span><svg class="h-5 w-5" aria-hidden="true"><use href="#i-menu"/></svg></button></div>
   </div>
  </div>
- <div id="mobile-menu" hidden class="border-t border-line lg:hidden"><div class="flex flex-col"><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/model/"><span class="flex items-center px-1.5 py-0.5">PragmaMT</span></a><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/docs/"><span class="flex items-center px-1.5 py-0.5">Docs</span></a><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/research/"><span class="flex items-center px-1.5 py-0.5">Research</span></a><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/about/"><span class="flex items-center px-1.5 py-0.5">About</span></a><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/docs/#setup"><span class="flex items-center px-1.5 py-0.5">Get PragmaMT</span></a></div></div>
+ <div id="mobile-menu" hidden class="border-t border-line lg:hidden"><div class="flex flex-col"><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/model/"><span class="flex items-center px-1.5 py-0.5">PragmaMT</span></a><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/docs/"><span class="flex items-center px-1.5 py-0.5">Docs</span></a><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/research/"><span class="flex items-center px-1.5 py-0.5">Research</span></a><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/about/"><span class="flex items-center px-1.5 py-0.5">About</span></a><a class="mobile-link group flex hud-label whitespace-nowrap text-muted active:text-ink px-3 py-4" href="/try/" aria-current="page"><span class="flex items-center px-1.5 py-0.5">Try PragmaMT</span></a></div></div>
 </nav>
-<nav id="side-menu" class="side" aria-label="On this page"><a href="#top">Translate</a><a href="#your-text">Your text</a><a href="#limits">Limits</a></nav>
+
 <main id="main">
-
-<section id="top" class="relative">
- <div class="gutter page-head compact">
-  <p class="hud-label flex items-center gap-2.5 text-muted"><span class="inline-block h-1.5 w-1.5 rounded-full bg-accent" style="box-shadow:0 0 8px var(--accent)"></span>PragmaMT 0.1, in your browser</p>
-  <div class="page-title-box mt-6"><h1 class="page-title" data-side-title>Translate</h1></div>
-  <p class="mt-6 max-w-3xl text-lg leading-snug text-ink sm:text-xl">Pick the language, type a message, and get it in English.</p>
- </div>
-
-<div id="try" class="gutter try-wrap" data-state="closed">
- <div data-when="closed" class="relative border border-line bg-bg-raised"><span class="tick -top-[5px] -left-[5px]"></span><span class="tick -top-[5px] -right-[5px]"></span><span class="tick -bottom-[5px] -left-[5px]"></span><span class="tick -bottom-[5px] -right-[5px]"></span>
-  <div class="px-5 py-6 md:p-10">
-   <p class="status status-alpha text-lg text-ink"><span>The online demo isn't open yet.</span></p>
-   <p class="mt-3 max-w-xl leading-relaxed text-muted">You can run PragmaMT on your own computer today. It takes five steps in the terminal, and your messages never leave your computer.</p>
-   <div class="mt-8 flex flex-col gap-3 max-sm:w-full max-sm:*:w-full sm:flex-row sm:flex-wrap"><a href="/docs/" class="inline-flex w-fit items-center justify-center gap-2 rounded-none font-mono font-bold uppercase tracking-[0.12em] whitespace-nowrap text-xs duration-150 bg-invert-bg text-invert-fg transition-opacity hover:opacity-85 h-12 px-6">Set it up</a><a href="https://huggingface.co/ArvritaLabs/PragmaMT-4B-v0.1-GGUF" class="inline-flex w-fit items-center justify-center gap-2 rounded-none font-mono font-bold uppercase tracking-[0.12em] whitespace-nowrap text-xs transition-colors duration-150 invert-block border border-line-strong text-ink hover:border-transparent h-12 px-6"><svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-down"/></svg>Download the model</a></div>
-  </div>
- </div>
- <form data-when="open" hidden class="relative border border-line bg-bg-raised" novalidate><span class="tick -top-[5px] -left-[5px]"></span><span class="tick -top-[5px] -right-[5px]"></span><span class="tick -bottom-[5px] -left-[5px]"></span><span class="tick -bottom-[5px] -right-[5px]"></span>
-  <div class="try-panes">
-   <div class="p-5 md:p-8">
-    <label for="try-from" class="field-label">Language</label>
-    <div class="select-box mt-2"><select id="try-from" class="select" aria-describedby="try-from-help"><option value="tenglish" data-help="Telugu typed in English letters, often mixed with English words.">Tenglish</option><option value="hinglish" data-help="Hindi typed in English letters, often mixed with English words.">Hinglish</option><option value="telugu" data-help="In Telugu script. For Telugu typed in English letters, pick Tenglish.">Telugu</option><option value="hindi" data-help="In Devanagari. For Hindi typed in English letters, pick Hinglish.">Hindi</option><option value="arabic" data-help="">Arabic</option><option value="chinese" data-help="">Chinese</option><option value="french" data-help="">French</option><option value="japanese" data-help="">Japanese</option><option value="korean" data-help="">Korean</option><option value="portuguese" data-help="">Portuguese</option><option value="russian" data-help="">Russian</option><option value="spanish" data-help="">Spanish</option></select><svg class="h-4 w-4" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
-    <p id="try-from-help" class="field-help mt-2">Telugu typed in English letters, often mixed with English words.</p>
-    <div class="mt-6 flex items-center justify-between gap-4"><label for="try-text" class="field-label">Message</label><span id="try-count" class="counter" aria-live="polite">0 / 500</span></div>
-    <textarea id="try-text" class="textarea mt-2" maxlength="500" rows="5" placeholder="Type or paste a message" aria-describedby="try-help try-error" spellcheck="false"></textarea>
-    <p id="try-help" class="field-help mt-2">Don't type anything private. Up to 500 characters.</p>
-    <p id="try-error" class="field-error mt-2" role="alert" hidden></p>
-    <div class="mt-6 flex flex-wrap items-center gap-4"><button type="submit" class="inline-flex w-fit items-center justify-center gap-2 rounded-none font-mono font-bold uppercase tracking-[0.12em] whitespace-nowrap text-xs duration-150 bg-invert-bg text-invert-fg transition-opacity hover:opacity-85 h-12 px-6">Translate</button><span id="try-keys" class="field-help hidden sm:block"></span></div>
-    <div class="mt-8 border-t border-line pt-5"><p class="field-label" id="try-examples-label">Or start from an example</p><div class="mt-3 flex flex-wrap gap-2" role="group" aria-labelledby="try-examples-label"><button type="button" class="chip" data-example="tenglish" data-text="nenu repu office ki raalenu, konchem fever ga undi">Tenglish</button><button type="button" class="chip" data-example="hinglish" data-text="kal main nahi aa paunga yaar">Hinglish</button><button type="button" class="chip" data-example="russian" data-text="Я завтра не приду.">Russian</button><button type="button" class="chip" data-example="spanish" data-text="Hoy no puedo, mejor mañana.">Spanish</button></div></div>
-   </div>
-   <div id="try-pane" class="relative p-5 md:p-8" aria-busy="false">
-    <span class="busy-line" aria-hidden="true"></span>
-    <div class="flex items-center justify-between gap-4"><p class="field-label">English</p><button type="button" id="try-copy" class="hud-label text-muted hover:text-ink" hidden>Copy</button></div>
-    <div id="try-result" class="result mt-3" aria-live="polite"><p class="result-empty">Your translation will show here.</p></div>
-    <p id="try-read" class="field-help mt-4" hidden>Read as: <span lang="te" class="text-ink"></span></p>
-    <p id="try-meta" class="counter mt-2" hidden></p>
-    <div id="try-rate" class="mt-8 border-t border-line pt-5" hidden>
-     <p class="field-label" id="try-rate-label">Is this right?</p>
-     <div class="mt-3 flex gap-2" role="group" aria-labelledby="try-rate-label"><button type="button" class="chip" data-verdict="yes" aria-pressed="false">Yes</button><button type="button" class="chip" data-verdict="no" aria-pressed="false">No</button></div>
-     <div id="try-why" class="mt-5" hidden>
-      <p class="field-help" id="try-why-label">What's wrong with it?</p>
-      <div class="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="try-why-label"><button type="button" class="chip" data-reason="meaning" aria-pressed="false">Wrong meaning</button><button type="button" class="chip" data-reason="detail" aria-pressed="false">Wrong name, date or number</button><button type="button" class="chip" data-reason="negation" aria-pressed="false">Lost a "not"</button><button type="button" class="chip" data-reason="tone" aria-pressed="false">Wrong tone</button><button type="button" class="chip" data-reason="other" aria-pressed="false">Something else</button></div>
-      <button type="button" id="try-send" class="inline-flex w-fit items-center justify-center gap-2 rounded-none font-mono font-bold uppercase tracking-[0.12em] whitespace-nowrap text-xs transition-colors duration-150 invert-block border border-line-strong text-ink hover:border-transparent h-12 px-6 mt-5" disabled>Send</button>
-     </div>
-     <p id="try-thanks" class="field-help mt-4" role="status" hidden></p>
+<section id="top" class="relative"><h1 class="sr-only">Translate with PragmaMT</h1>
+<div id="try" class="tx-page" data-state="open" data-open="true" data-api="https://api.arvrita.com">
+ <p class="hud-label flex items-center gap-2.5 text-muted"><span class="inline-block h-1.5 w-1.5 rounded-full bg-accent" style="box-shadow:0 0 8px var(--accent)"></span>PragmaMT 0.1</p>
+ <form data-when="open" class="relative mt-5 border border-line bg-bg-raised" novalidate><span class="tick -top-[5px] -left-[5px]"></span><span class="tick -top-[5px] -right-[5px]"></span><span class="tick -bottom-[5px] -left-[5px]"></span><span class="tick -bottom-[5px] -right-[5px]"></span>
+  <div class="tx-panes">
+   <div class="tx-pane">
+    <fieldset class="tx-bar"><legend class="sr-only">Translate from</legend><label class="tx-lang is-on" title="Telugu typed in English letters"><input type="radio" name="from" value="tenglish" data-lang="te-Latn" checked><span>Tenglish</span></label><label class="tx-lang" title="Hindi typed in English letters"><input type="radio" name="from" value="hinglish" data-lang="hi-Latn"><span>Hinglish</span></label><label class="tx-lang" title="Telugu script"><input type="radio" name="from" value="telugu" data-lang="te"><span>Telugu</span></label><label class="tx-lang" title="Devanagari"><input type="radio" name="from" value="hindi" data-lang="hi"><span>Hindi</span></label><label class="tx-lang tx-more"><span id="tx-more-name">More</span><svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-chevron-down"/></svg><select id="tx-more" aria-label="More languages"><option value="" selected disabled>More</option><option value="arabic" data-lang="ar">Arabic</option><option value="chinese" data-lang="zh">Chinese</option><option value="french" data-lang="fr">French</option><option value="japanese" data-lang="ja">Japanese</option><option value="korean" data-lang="ko">Korean</option><option value="portuguese" data-lang="pt">Portuguese</option><option value="russian" data-lang="ru">Russian</option><option value="spanish" data-lang="es">Spanish</option></select></label></fieldset>
+    <div class="tx-body">
+     <label for="tx-text" class="sr-only">Message</label>
+     <textarea id="tx-text" class="tx-text" maxlength="500" rows="3" dir="auto" lang="te-Latn" placeholder="Type or paste a message" spellcheck="false" autocomplete="off"></textarea>
+     <button type="button" id="tx-clear" class="tx-clear" aria-label="Clear the message" hidden><svg class="h-5 w-5" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
+    <div class="tx-foot"><span id="tx-count" class="counter" aria-live="polite"></span><button type="submit" id="tx-go" class="inline-flex w-fit items-center justify-center gap-2 rounded-none font-mono font-bold uppercase tracking-[0.12em] whitespace-nowrap text-xs duration-150 bg-invert-bg text-invert-fg transition-opacity hover:opacity-85 h-12 px-6 tx-go" aria-keyshortcuts="Meta+Enter Control+Enter">Translate</button></div>
+   </div>
+   <div id="tx-out" class="tx-pane" aria-busy="false">
+    <span class="busy-line" aria-hidden="true"></span>
+    <div class="tx-bar"><p class="tx-to">English</p></div>
+    <div class="tx-body"><div id="tx-result" class="tx-result" lang="en" aria-live="polite"><p class="tx-hint">Translation</p></div></div>
+    <div class="tx-foot tx-foot-end"><button type="button" id="tx-copy" class="tx-copy hud-label" hidden>Copy</button></div>
    </div>
   </div>
  </form>
- <noscript><p class="mt-4 text-muted">The demo needs JavaScript.</p></noscript>
+ <p data-when="open" class="tx-note">We don't keep what you type. It can make mistakes, so check anything important. <a class="link" href="/model/#limits">Limits</a></p>
+ <div data-when="closed" hidden class="relative mt-5 border border-line bg-bg-raised"><span class="tick -top-[5px] -left-[5px]"></span><span class="tick -top-[5px] -right-[5px]"></span><span class="tick -bottom-[5px] -left-[5px]"></span><span class="tick -bottom-[5px] -right-[5px]"></span>
+  <div class="px-5 py-6 md:p-10">
+   <p class="status status-alpha text-lg text-ink"><span id="tx-closed-title">The online demo isn't open yet.</span></p>
+   <p class="mt-3 max-w-xl leading-relaxed text-muted">You can run PragmaMT on your own computer today. It takes five steps in the terminal, and your messages never leave your computer.</p>
+   <div class="mt-8 flex flex-col gap-3 max-sm:w-full max-sm:*:w-full sm:flex-row sm:flex-wrap"><a href="/docs/#setup" class="inline-flex w-fit items-center justify-center gap-2 rounded-none font-mono font-bold uppercase tracking-[0.12em] whitespace-nowrap text-xs duration-150 bg-invert-bg text-invert-fg transition-opacity hover:opacity-85 h-12 px-6">Set it up</a><a href="https://huggingface.co/ArvritaLabs/PragmaMT-4B-v0.1-GGUF" class="inline-flex w-fit items-center justify-center gap-2 rounded-none font-mono font-bold uppercase tracking-[0.12em] whitespace-nowrap text-xs transition-colors duration-150 invert-block border border-line-strong text-ink hover:border-transparent h-12 px-6"><svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-down"/></svg>Download the model</a></div>
+  </div>
+ </div>
+ <noscript><p class="mt-4 text-muted">The translator needs JavaScript.</p></noscript>
 </div>
 </section>
-<section id="your-text" class="relative border-t border-line"><div class="sticky top-12 z-30 border-y border-line bg-bg/90 backdrop-blur-md"><div class="gutter flex items-center justify-between gap-4 py-3"><h2 class="hud-label text-muted"><span class="text-faint" aria-hidden="true">01</span><span class="mx-2 text-faint" aria-hidden="true">/</span>Your text</h2><p class="hud-label hidden text-faint sm:block">What we keep</p></div></div><div class="gutter py-14 md:py-20"><div class="prose">
-<p>Your message goes to PragmaMT, which sends back the English. We don't save your message or the translation.</p>
-<p>If you answer "Is this right?", we count your answer and the reason you pick, with the language. That's all we keep: no text, no account, no cookies.</p>
-<p>For anything private, <a class="link" href="/docs/">run PragmaMT on your own computer</a> instead. More in our <a class="link" href="/privacy/">privacy notice</a>.</p></div></div></section>
-<section id="limits" class="relative border-t border-line"><div class="sticky top-12 z-30 border-y border-line bg-bg/90 backdrop-blur-md"><div class="gutter flex items-center justify-between gap-4 py-3"><h2 class="hud-label text-muted"><span class="text-faint" aria-hidden="true">02</span><span class="mx-2 text-faint" aria-hidden="true">/</span>Limits</h2><p class="hud-label hidden text-faint sm:block">Version 0.1</p></div></div><div class="gutter py-14 md:py-20"><div class="prose">
-<ul><li>It only translates into English.</li><li>It's made for messages and short paragraphs: up to 500 characters here.</li><li>It sometimes loses a "not", or gets a name, date or number wrong.</li><li>Don't rely on it for medical, legal or safety messages.</li></ul></div></div></section>
 </main>
 
 <footer class="border-t border-line">
@@ -144,9 +120,7 @@
  </div></div>
  <div class="gutter border-t border-line py-4"><p class="hud-label text-faint">© 2026 Arvrita</p></div>
 </footer>
-<script src="/motion.js" defer></script>
 <script src="/app.js" defer></script>
-<script src="/side.js" defer></script>
 <script src="/try.js" defer></script>
 </body>
 </html>

@@ -33,7 +33,7 @@ const MODEL = `${HF_ORG}/PragmaMT-4B-v0.1-GGUF`;
 const EMAIL = "support@arvrita.com";
 const FILE = "PragmaMT-4B-v0.1-Q4_K_M.gguf";
 const SHA256 = "23ea930edeeb44c5b80ae85dd3e75184cd25ffe1f8c8f2e68beb995c654a80bf"; // the same as Hugging Face's copy
-const UPDATED = "8 December 2026";
+const UPDATED = "9 December 2026";
 const LLAMA = "https://github.com/ggml-org/llama.cpp";
 // The system prompt the model was trained on. Keep it word for word the same as pragmamt.py.
 const PROMPT = (lang) => `Translate ${lang} into English. Preserve meaning, tone, names, numbers, and emoji. Return only the translation.`;
@@ -82,9 +82,9 @@ const textSection = (id, n, label, right, inner) => sectionOpen(id) + bar(n, lab
 
 // ---------- Top bar ----------
 const NAV = [["PragmaMT", "/model/"], ["Docs", "/docs/"], ["Research", "/research/"], ["About", "/about/"]];
-// The button at the right of the top bar. The online demo isn't open yet, so it leads to the setup steps.
-// When the demo opens, set DEMO_OPEN to true and it becomes "Try PragmaMT" again.
-const DEMO_OPEN = false;
+// The online demo is open: the button at the right of the top bar is "Try PragmaMT", and the Try page translates.
+// To close it, set DEMO_OPEN to false: the button becomes "Get PragmaMT" (the setup steps) and the Try page says it isn't open.
+const DEMO_OPEN = true;
 const CTA = DEMO_OPEN ? ["Try PragmaMT", "/try/"] : ["Get PragmaMT", "/docs/#setup"];
 const here = (href, path) => (href === path ? ' aria-current="page"' : "");
 const navLink = ([t, href], path) => `<li class="flex items-stretch"><a class="nav-link group flex h-full items-center px-2.5 hud-label whitespace-nowrap text-muted hover:text-ink" href="${href}"${here(href, path)}><span class="flex items-center gap-1.5 px-1.5 py-0.5 group-hover:bg-invert-bg group-hover:text-invert-fg">${t}</span></a></li>`;
@@ -620,90 +620,76 @@ const licencesPage = page({
 });
 
 // =====================================================================================================================
-// TRY IT. Locally, try.js talks to a demo server on the same address; the live site has none yet, so it shows "not open".
+// TRY IT: the translator. The tool is the page: two panes and one quiet line under them. No title block, no side menu.
+// Locally, try.js talks to the local preview server's /api, which passes messages on to the demo service. On the live site it
+// talks to DEMO_API, but only once DEMO_OPEN is true; until then the page says the demo isn't open yet.
 // =====================================================================================================================
-// The language picker shows short names; the line under it explains the two that are typed in English letters.
-const TRY_LANGS = [
-  ["tenglish", "Tenglish", "Telugu typed in English letters, often mixed with English words."],
-  ["hinglish", "Hinglish", "Hindi typed in English letters, often mixed with English words."],
-  ["telugu", "Telugu", "In Telugu script. For Telugu typed in English letters, pick Tenglish."],
-  ["hindi", "Hindi", "In Devanagari. For Hindi typed in English letters, pick Hinglish."],
-  ...["Arabic", "Chinese", "French", "Japanese", "Korean", "Portuguese", "Russian", "Spanish"].map((t) => [t.toLowerCase(), t, ""]),
+const DEMO_API = "https://api.arvrita.com";
+// [--from name, button text, the language tag of what people type, a tooltip]. The same languages as pragmamt.py.
+// The four most people come for get a button each; the rest are under "More".
+const QUICK = [
+  ["tenglish", "Tenglish", "te-Latn", "Telugu typed in English letters"],
+  ["hinglish", "Hinglish", "hi-Latn", "Hindi typed in English letters"],
+  ["telugu", "Telugu", "te", "Telugu script"],
+  ["hindi", "Hindi", "hi", "Devanagari"],
 ];
-const tryExamples = [["Tenglish", "tenglish", "nenu repu office ki raalenu, konchem fever ga undi"], ["Hinglish", "hinglish", "kal main nahi aa paunga yaar"], ["Russian", "russian", "Я завтра не приду."], ["Spanish", "spanish", "Hoy no puedo, mejor mañana."]];
-const reasons = [["meaning", "Wrong meaning"], ["detail", "Wrong name, date or number"], ["negation", `Lost a "not"`], ["tone", "Wrong tone"], ["other", "Something else"]];
+const MORE = [["arabic", "Arabic", "ar"], ["chinese", "Chinese", "zh"], ["french", "French", "fr"], ["japanese", "Japanese", "ja"],
+  ["korean", "Korean", "ko"], ["portuguese", "Portuguese", "pt"], ["russian", "Russian", "ru"], ["spanish", "Spanish", "es"]];
+const langButton = ([v, t, code, hint], i) => `<label class="tx-lang${i === 0 ? " is-on" : ""}" title="${hint}"><input type="radio" name="from" value="${v}" data-lang="${code}"${i === 0 ? " checked" : ""}><span>${t}</span></label>`;
+const when = (state) => `data-when="${state}"${(state === "open") === DEMO_OPEN ? "" : " hidden"}`;
 const tool = `
-<div id="try" class="gutter try-wrap" data-state="closed">
- <div data-when="closed" class="relative border border-line bg-bg-raised">${ticks}
-  <div class="px-5 py-6 md:p-10">
-   <p class="status status-alpha text-lg text-ink"><span>The online demo isn't open yet.</span></p>
-   <p class="mt-3 max-w-xl leading-relaxed text-muted">You can run PragmaMT on your own computer today. It takes five steps in the terminal, and your messages never leave your computer.</p>
-   <div class="mt-8 ${BUTTONS}"><a href="/docs/" class="${btnPrimary}">Set it up</a><a href="${MODEL}" class="${btnSecondary}">${icon("arrow-down")}Download the model</a></div>
-  </div>
- </div>
- <form data-when="open" hidden class="relative border border-line bg-bg-raised" novalidate>${ticks}
-  <div class="try-panes">
-   <div class="p-5 md:p-8">
-    <label for="try-from" class="field-label">Language</label>
-    <div class="select-box mt-2"><select id="try-from" class="select" aria-describedby="try-from-help">${TRY_LANGS.map(([v, t, help]) => `<option value="${v}" data-help="${help}">${t}</option>`).join("")}</select>${icon("chevron-down")}</div>
-    <p id="try-from-help" class="field-help mt-2">${TRY_LANGS[0][2]}</p>
-    <div class="mt-6 flex items-center justify-between gap-4"><label for="try-text" class="field-label">Message</label><span id="try-count" class="counter" aria-live="polite">0 / 500</span></div>
-    <textarea id="try-text" class="textarea mt-2" maxlength="500" rows="5" placeholder="Type or paste a message" aria-describedby="try-help try-error" spellcheck="false"></textarea>
-    <p id="try-help" class="field-help mt-2">Don't type anything private. Up to 500 characters.</p>
-    <p id="try-error" class="field-error mt-2" role="alert" hidden></p>
-    <div class="mt-6 flex flex-wrap items-center gap-4"><button type="submit" class="${btnPrimary}">Translate</button><span id="try-keys" class="field-help hidden sm:block"></span></div>
-    <div class="mt-8 border-t border-line pt-5"><p class="field-label" id="try-examples-label">Or start from an example</p><div class="mt-3 flex flex-wrap gap-2" role="group" aria-labelledby="try-examples-label">${tryExamples.map(([t, v, text]) => `<button type="button" class="chip" data-example="${v}" data-text="${esc(text)}">${t}</button>`).join("")}</div></div>
-   </div>
-   <div id="try-pane" class="relative p-5 md:p-8" aria-busy="false">
-    <span class="busy-line" aria-hidden="true"></span>
-    <div class="flex items-center justify-between gap-4"><p class="field-label">English</p><button type="button" id="try-copy" class="hud-label text-muted hover:text-ink" hidden>Copy</button></div>
-    <div id="try-result" class="result mt-3" aria-live="polite"><p class="result-empty">Your translation will show here.</p></div>
-    <p id="try-read" class="field-help mt-4" hidden>Read as: <span lang="te" class="text-ink"></span></p>
-    <p id="try-meta" class="counter mt-2" hidden></p>
-    <div id="try-rate" class="mt-8 border-t border-line pt-5" hidden>
-     <p class="field-label" id="try-rate-label">Is this right?</p>
-     <div class="mt-3 flex gap-2" role="group" aria-labelledby="try-rate-label"><button type="button" class="chip" data-verdict="yes" aria-pressed="false">Yes</button><button type="button" class="chip" data-verdict="no" aria-pressed="false">No</button></div>
-     <div id="try-why" class="mt-5" hidden>
-      <p class="field-help" id="try-why-label">What's wrong with it?</p>
-      <div class="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="try-why-label">${reasons.map(([v, t]) => `<button type="button" class="chip" data-reason="${v}" aria-pressed="false">${t}</button>`).join("")}</div>
-      <button type="button" id="try-send" class="${btnSecondary} mt-5" disabled>Send</button>
-     </div>
-     <p id="try-thanks" class="field-help mt-4" role="status" hidden></p>
+<div id="try" class="tx-page" data-state="${DEMO_OPEN ? "open" : "closed"}" data-open="${DEMO_OPEN}" data-api="${DEMO_API}">
+ <p class="hud-label flex items-center gap-2.5 text-muted">${dot}PragmaMT 0.1</p>
+ <form ${when("open")} class="relative mt-5 border border-line bg-bg-raised" novalidate>${ticks}
+  <div class="tx-panes">
+   <div class="tx-pane">
+    <fieldset class="tx-bar"><legend class="sr-only">Translate from</legend>${QUICK.map(langButton).join("")}<label class="tx-lang tx-more"><span id="tx-more-name">More</span>${icon("chevron-down", "h-3.5 w-3.5")}<select id="tx-more" aria-label="More languages"><option value="" selected disabled>More</option>${MORE.map(([v, t, code]) => `<option value="${v}" data-lang="${code}">${t}</option>`).join("")}</select></label></fieldset>
+    <div class="tx-body">
+     <label for="tx-text" class="sr-only">Message</label>
+     <textarea id="tx-text" class="tx-text" maxlength="500" rows="3" dir="auto" lang="te-Latn" placeholder="Type or paste a message" spellcheck="false" autocomplete="off"></textarea>
+     <button type="button" id="tx-clear" class="tx-clear" aria-label="Clear the message" hidden>${icon("x", "h-5 w-5")}</button>
     </div>
+    <div class="tx-foot"><span id="tx-count" class="counter" aria-live="polite"></span><button type="submit" id="tx-go" class="${btnPrimary} tx-go" aria-keyshortcuts="Meta+Enter Control+Enter">Translate</button></div>
+   </div>
+   <div id="tx-out" class="tx-pane" aria-busy="false">
+    <span class="busy-line" aria-hidden="true"></span>
+    <div class="tx-bar"><p class="tx-to">English</p></div>
+    <div class="tx-body"><div id="tx-result" class="tx-result" lang="en" aria-live="polite"><p class="tx-hint">Translation</p></div></div>
+    <div class="tx-foot tx-foot-end"><button type="button" id="tx-copy" class="tx-copy hud-label" hidden>Copy</button></div>
    </div>
   </div>
  </form>
- <noscript><p class="mt-4 text-muted">The demo needs JavaScript.</p></noscript>
+ <p ${when("open")} class="tx-note">We don't keep what you type. It can make mistakes, so check anything important. ${link("/model/#limits", "Limits")}</p>
+ <div ${when("closed")} class="relative mt-5 border border-line bg-bg-raised">${ticks}
+  <div class="px-5 py-6 md:p-10">
+   <p class="status status-alpha text-lg text-ink"><span id="tx-closed-title">The online demo isn't open yet.</span></p>
+   <p class="mt-3 max-w-xl leading-relaxed text-muted">You can run PragmaMT on your own computer today. It takes five steps in the terminal, and your messages never leave your computer.</p>
+   <div class="mt-8 ${BUTTONS}"><a href="/docs/#setup" class="${btnPrimary}">Set it up</a><a href="${MODEL}" class="${btnSecondary}">${icon("arrow-down")}Download the model</a></div>
+  </div>
+ </div>
+ <noscript><p class="mt-4 text-muted">The translator needs JavaScript.</p></noscript>
 </div>`;
 const tryPage = page({
   path: "/try/",
   title: "Try PragmaMT | Arvrita",
   description: "Try PragmaMT in your browser: pick the language, type a message, and get it in English.",
-  sideLinks: [["Translate", "#top"], ["Your text", "#your-text"], ["Limits", "#limits"]],
-  scripts: ["motion", "app", "side", "try"],
-  body: [
-    pageHead({ kicker: "PragmaMT 0.1, in your browser", title: "Translate", lead: "Pick the language, type a message, and get it in English.", compact: true, after: "" }).replace("</section>", tool + "\n</section>"),
-    textSection("your-text", "01", "Your text", "What we keep", `
-<p>Your message goes to PragmaMT, which sends back the English. We don't save your message or the translation.</p>
-<p>If you answer "Is this right?", we count your answer and the reason you pick, with the language. That's all we keep: no text, no account, no cookies.</p>
-<p>For anything private, ${link("/docs/", "run PragmaMT on your own computer")} instead. More in our ${link("/privacy/", "privacy notice")}.</p>`),
-    textSection("limits", "02", "Limits", "Version 0.1", `
-<ul><li>It only translates into English.</li><li>It's made for messages and short paragraphs: up to 500 characters here.</li><li>It sometimes loses a "not", or gets a name, date or number wrong.</li><li>Don't rely on it for medical, legal or safety messages.</li></ul>`),
-  ].join("\n"),
+  scripts: ["app", "try"],
+  body: `<section id="top" class="relative"><h1 class="sr-only">Translate with PragmaMT</h1>${tool}
+</section>`,
 });
 
 // =====================================================================================================================
-// PRIVACY and TERMS (plain-language drafts; have them checked before the online demo opens)
+// PRIVACY and TERMS, in plain language. When either one changes, change UPDATED at the top too.
 // =====================================================================================================================
 const privacyPage = page({
   path: "/privacy/",
   title: "Privacy | Arvrita",
-  description: "PragmaMT runs on your own computer, so we never see what you translate. This website has no cookies, no analytics and no ads.",
+  description: "PragmaMT on your own computer never sends us your text, and our online demo doesn't save it. This website has no cookies, no analytics and no ads.",
   sideLinks: [["Privacy", "#top"], ["PragmaMT", "#model"], ["Website", "#website"], ["Demo", "#demo"], ["Email", "#email"], ["Rights", "#rights"], ["Changes", "#changes"]],
   body: [
     pageHead({
       kicker: `Last updated ${UPDATED}`, title: "Privacy",
-      lead: "PragmaMT runs on your own computer, so we never see what you translate with it.",
+      lead: "PragmaMT on your own computer never sends us your text, and our online demo doesn't save it.",
       sub: "This website has no cookies, no analytics and no ads. Here's the full picture.",
     }),
     textSection("model", "01", "PragmaMT", "On your computer", `
@@ -714,9 +700,9 @@ const privacyPage = page({
 <p>We don't use cookies, analytics, trackers or ads. Nothing on these pages loads from another company's servers: the fonts and images come from this site.</p>
 <p>The site is hosted on GitHub Pages. GitHub records visitors' IP addresses for security, and its ${link("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", "privacy statement")} covers that.</p>
 <p>If you switch between light and dark, your browser remembers the choice in its own storage. It never leaves your device.</p>`),
-    textSection("demo", "03", "Online demo", "Not open yet", `
-<p>The online demo on the ${link("/try/", "Try page")} isn't open yet. Before it opens, this section will say who runs it and where your text goes.</p>
-<p>Our plan: it won't save what you type. If you answer "Is this right?", it will count your answer and the reason you pick, without your text.</p>`),
+    textSection("demo", "03", "Online demo", "Nothing saved", `
+<p>When you use the online demo on the ${link("/try/", "Try page")}, our server translates your message. We don't save your message or its translation, and we don't use them to train our models.</p>
+<p>To keep the demo fair, we temporarily use your IP address to limit how many messages each visitor can send. Like most websites, we also use a network provider that carries the connection to our server and keeps it secure. It may record basic details about the connection, such as your IP address.</p>`),
     textSection("email", "04", "Email", "Only to reply", `
 <p>If you email ${mail}, we get your email address and what you write. We use them only to reply to you, and we don't sell or share them.</p>
 <p>We delete them when we no longer need them, or sooner if you ask.</p>`),
@@ -742,10 +728,10 @@ const termsPage = page({
 <p>PragmaMT is an early release, and machine translation makes mistakes. It sometimes loses a "not", or gets a name, date or number wrong.</p>
 <p>Don't rely on it for medical, legal, financial or safety decisions. When it matters, ask a person who speaks the language.</p>
 <p>We provide the website, the demo and the downloads as they are, without promises that they're accurate, always available or right for your purpose.</p>`),
-    textSection("demo", "03", "Online demo", "When it opens", `
-<p>When the demo is open, please don't use it to:</p>
+    textSection("demo", "03", "Online demo", "Fair use", `
+<p>Please don't use the online demo to:</p>
 <ul><li>break the law or hurt anyone,</li><li>translate other people's private information without their permission,</li><li>overload it, scrape it or get around its limits.</li></ul>
-<p>We may limit or stop the demo at any time, for example to keep it working for everyone.</p>`),
+<p>Each message can be up to 500 characters, and there's a limit on how many you can send in a minute and in a day. We may change these limits, or pause or stop the demo, at any time, for example to keep it working for everyone.</p>`),
     textSection("website", "04", "This website", "© 2026 Arvrita", `
 <p>The text and images here are © 2026 Arvrita, unless we say otherwise. You're welcome to quote them and link to them.</p>
 <p>Arvrita, PragmaMT and our logo are our names. You can say your work uses PragmaMT, but please don't suggest we made it or endorse it.</p>`),

@@ -1,156 +1,165 @@
-// try.js — the "Try PragmaMT" page: pick a language, type a message, get English, say if it's right.
+// try.js — the translator on /try/: pick a language, type a message, and read the English as it's written.
 //
-// The page starts in its "not open yet" state, which is what the live site shows until an online demo exists.
-// On this computer (localhost), a small demo server answers /api/health, /api/translate and /api/rating; if it's
-// running, the form opens. Nothing here stores your text: a rating sends only yes/no, the reason and the language.
+// It talks to PragmaMT's demo service. On this computer (localhost) that's the local preview server's /api, which passes messages
+// on to the service. On the live site it's the address in data-api, and only once the demo is open (data-open, set
+// from DEMO_OPEN in build.mjs); until then the page says the demo isn't open yet and this script stays quiet.
+// Nothing here stores your text, and the page remembers nothing between visits.
 (() => {
   const box = document.getElementById("try");
   if (!box) return;
   const $ = (id) => document.getElementById(id);
-  const form = box.querySelector("form"), from = $("try-from"), text = $("try-text"), count = $("try-count");
-  const error = $("try-error"), go = form.querySelector('button[type="submit"]'), pane = $("try-pane");
-  const result = $("try-result"), read = $("try-read"), meta = $("try-meta"), copy = $("try-copy");
-  const rate = $("try-rate"), why = $("try-why"), send = $("try-send"), thanks = $("try-thanks");
-  const MAX = 500;
-  // Which demo server to use. Only a local one exists for now; an online one gets added here when it opens.
+  const form = box.querySelector("form"), text = $("tx-text"), clear = $("tx-clear"), count = $("tx-count");
+  const go = $("tx-go"), more = $("tx-more"), moreName = $("tx-more-name"), out = $("tx-out");
+  const result = $("tx-result"), copy = $("tx-copy");
+  const radios = [...form.querySelectorAll('input[name="from"]')];
+  const MAX = 500, NEAR = 400;
   const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  const API = LOCAL ? "/api" : null;
-  // --from name -> what the demo server expects. The same languages as pragmamt.py.
-  const LANG = {
-    tenglish: ["te", "tenglish"], hinglish: ["hi", "hinglish"], telugu: ["te", "native"], hindi: ["hi", "native"],
-    arabic: ["ar", "native"], chinese: ["zh", "native"], french: ["fr", "native"], japanese: ["ja", "native"],
-    korean: ["ko", "native"], portuguese: ["pt", "native"], russian: ["ru", "native"], spanish: ["es", "native"],
-  };
-  let last = null; // the language of the translation on screen, for the rating
+  const OPEN = box.dataset.open === "true";
+  // When previewing locally, ?api=live sends messages to the real service at data-api instead of the preview server
+  const LIVE = LOCAL && new URLSearchParams(location.search).get("api") === "live";
+  const API = LIVE ? box.dataset.api : LOCAL ? "/api" : OPEN ? box.dataset.api : null;
+  const NETWORK = "Couldn't reach the translator. Try again in a moment.";
+  const GENERIC = "Something went wrong. Try again.";
+  let running = null; // the translation in progress, so a new one can replace it
 
   const show = (state) => {
     box.dataset.state = state;
     box.querySelectorAll("[data-when]").forEach((el) => { el.hidden = el.dataset.when !== state; });
   };
-  const say = (el, msg) => { el.textContent = msg || ""; el.hidden = !msg; };
+
+  // ---- The language: four tabs, and "More" for the rest ----
+  const current = () => (more.value ? more.selectedOptions[0] : radios.find((r) => r.checked));
+  const paintLanguage = () => {
+    const on = current();
+    radios.forEach((r) => r.closest("label").classList.toggle("is-on", r === on));
+    more.closest("label").classList.toggle("is-on", Boolean(more.value));
+    moreName.textContent = more.value ? more.selectedOptions[0].textContent : "More";
+    text.lang = on ? on.dataset.lang : "";
+  };
+  radios.forEach((r) => r.addEventListener("change", () => { more.selectedIndex = 0; paintLanguage(); stale(); }));
+  more.addEventListener("change", () => { radios.forEach((r) => { r.checked = false; }); paintLanguage(); stale(); });
+
+  // ---- The message: the box grows with the text, and the count shows only near the limit ----
+  const fit = () => { text.style.height = "auto"; text.style.height = `${text.scrollHeight}px`; };
   const counter = () => {
     const n = text.value.length;
-    count.textContent = `${n} / ${MAX}`;
+    count.textContent = n >= NEAR ? `${n} / ${MAX}` : "";
     count.toggleAttribute("data-full", n >= MAX);
-  };
-  const busy = (on) => {
-    pane.setAttribute("aria-busy", String(on));
-    go.disabled = on;
-    go.textContent = on ? "Translating…" : "Translate";
-  };
-  const clearRating = () => {
-    rate.querySelectorAll("[aria-pressed]").forEach((b) => { b.setAttribute("aria-pressed", "false"); b.disabled = false; });
-    why.hidden = true; send.disabled = true; say(thanks, "");
-  };
-  const empty = (msg, isError) => {
-    result.innerHTML = "";
-    const p = document.createElement("p");
-    p.className = isError ? "field-error" : "result-empty";
-    p.textContent = msg;
-    result.append(p);
-    copy.hidden = true; read.hidden = true; meta.hidden = true; rate.hidden = true;
+    clear.hidden = n === 0;
   };
 
-  // ---- Open the form if a demo server answers ----
-  async function check() {
-    if (!API) return;
+  // ---- The English ----
+  const paint = (className, words) => {
+    result.className = "tx-result";
+    result.replaceChildren(Object.assign(document.createElement("p"), { className, textContent: words }));
+  };
+  const hint = (words = "Translation") => { paint("tx-hint", words); copy.hidden = true; };
+  const fail = (words) => { paint("tx-error", words); copy.hidden = true; };
+  // After a change to the message or the language, the English on screen no longer matches: grey it out
+  function stale() { if (result.querySelector(".tx-output")) result.classList.add("stale"); }
+  const busy = (on) => { out.setAttribute("aria-busy", String(on)); go.textContent = on ? "Translating…" : "Translate"; };
+  const shown = (words) => Object.assign(new Error(words), { shown: true });
+  const why = (status, body, wait) => {
+    if (status === 413 || body.error === "too_long") return "That message is too long. Keep it under 500 characters.";
+    if (status === 429) return wait > 90 ? "That's the limit for today. Try again tomorrow." : "That's a lot of messages at once. Try again in a minute.";
+    if (body.error === "busy") return "It's busy right now. Try again in a minute.";
+    if (status === 503) return "The translator isn't available right now. Try again later.";
+    return GENERIC;
+  };
+
+  async function translate(e) {
+    if (e) e.preventDefault();
+    const words = text.value.trim();
+    if (!words) { text.focus(); return; }
+    if (running) running.abort();
+    const job = (running = new AbortController());
+    busy(true);
+    hint("Translating…");
+    let english = "", finished = false, cutOff = false;
+    const asked = `${current().value}\n${words}`; // to tell, at the end, whether the message changed meanwhile
+    try {
+      // text/plain keeps this a "simple" request, so the browser doesn't ask the service first
+      const r = await fetch(`${API}/translate`, {
+        method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: JSON.stringify({ from: current().value, text: words }), signal: job.signal,
+      });
+      if (!r.ok || !r.body) {
+        const body = await r.json().catch(() => ({}));
+        throw shown(why(r.status, body, Number(r.headers.get("Retry-After")) || 0));
+      }
+      const reader = r.body.getReader(), decoder = new TextDecoder();
+      let buffer = "";
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        for (let end = buffer.indexOf("\n\n"); end >= 0; end = buffer.indexOf("\n\n")) {
+          const block = buffer.slice(0, end);
+          buffer = buffer.slice(end + 2);
+          if (!block.startsWith("data: ")) continue;
+          const event = JSON.parse(block.slice(6));
+          if (event.error) throw shown(event.error === "timeout" ? "That took too long. Try a shorter message." : GENERIC);
+          if (event.delta) {
+            english += event.delta;
+            if (!result.classList.contains("writing")) { paint("tx-output", ""); result.classList.add("writing"); }
+            result.firstChild.textContent = english.trimStart();
+          }
+          if (event.done) { finished = true; cutOff = event.cut_off; }
+        }
+      }
+      if (!finished || !english.trim()) throw shown(GENERIC);
+      paint("tx-output", english.trim());
+      if (cutOff) result.append(Object.assign(document.createElement("p"), { className: "tx-cut", textContent: "The message was too long, so the end is cut off." }));
+      if (`${current().value}\n${text.value.trim()}` !== asked) result.classList.add("stale");
+      copy.textContent = "Copy";
+      copy.hidden = false;
+    } catch (err) {
+      if (job.signal.aborted) return;
+      fail(err.shown ? err.message : err instanceof TypeError ? NETWORK : GENERIC);
+    } finally {
+      if (running === job) { running = null; busy(false); }
+    }
+  }
+
+  // ---- Copy, clear, keys ----
+  const MAC = /Mac|iPhone|iPad/.test(navigator.platform);
+  copy.addEventListener("click", async () => {
+    const output = result.querySelector(".tx-output");
+    if (!output) return;
+    try { await navigator.clipboard.writeText(output.textContent); copy.textContent = "Copied"; }
+    catch (e) {
+      // No clipboard access here (an older browser, or permission refused): select the English, so one keypress copies it
+      const range = document.createRange();
+      range.selectNodeContents(output);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      copy.textContent = matchMedia("(pointer: fine)").matches ? (MAC ? "Press ⌘C" : "Press Ctrl+C") : "Selected";
+    }
+    setTimeout(() => { copy.textContent = "Copy"; }, 2500);
+  });
+  clear.addEventListener("click", () => {
+    if (running) running.abort();
+    text.value = "";
+    counter(); fit(); hint();
+    text.focus();
+  });
+  text.addEventListener("input", () => { counter(); fit(); stale(); });
+  text.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); form.requestSubmit(); }
+  });
+  go.title = `Translate (${MAC ? "⌘" : "Ctrl"} + Enter)`;
+  addEventListener("resize", fit);
+  form.addEventListener("submit", translate);
+  paintLanguage(); counter(); fit();
+
+  // ---- Is the service there? Asking also has it load the model, so the first message is quick ----
+  (async () => {
+    if (!API) return; // the live site before the demo opens: the page already says so
     try {
       const r = await fetch(`${API}/health`, { cache: "no-store" });
       const j = await r.json();
-      if (r.ok && j.ready !== false) show("open");
-    } catch (e) { /* no demo server: stay closed */ }
-  }
-
-  // ---- Translate ----
-  async function translate(e) {
-    e.preventDefault();
-    const words = text.value.trim();
-    if (!words) { say(error, "Type a message first."); text.focus(); return; }
-    say(error, "");
-    const [source_language, input_variant] = LANG[from.value];
-    busy(true);
-    try {
-      const r = await fetch(`${API}/translate`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: words, source_language, target_language: "en", input_variant }),
-      });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok) {
-        throw new Error(r.status === 413 ? "That message is too long. Try a shorter one."
-          : r.status === 504 ? "That took too long. Try a shorter message."
-          : "The demo couldn't translate that. Try again in a moment.");
-      }
-      result.innerHTML = "";
-      const out = Object.assign(document.createElement("p"), { className: "result-text", textContent: j.translation || "" });
-      out.lang = "en";
-      result.append(out);
-      if (j.truncated) {
-        const cut = Object.assign(document.createElement("p"), { className: "field-help mt-3", textContent: "The message was too long, so the end is cut off." });
-        result.append(cut);
-      }
-      const script = j.converted_source && j.converted_source !== words ? j.converted_source : "";
-      read.querySelector("span").textContent = script;
-      read.hidden = !script;
-      meta.textContent = j.elapsed_ms ? `${(j.elapsed_ms / 1000).toFixed(1)} s` : "";
-      meta.hidden = !j.elapsed_ms;
-      copy.hidden = false; copy.textContent = "Copy";
-      last = from.value;
-      clearRating(); rate.hidden = false;
-    } catch (err) {
-      empty(err instanceof TypeError ? "Couldn't reach the demo. Try again in a moment." : err.message, true);
-    } finally {
-      busy(false);
-    }
-  }
-
-  // ---- Is this right? (counts only: never the text) ----
-  async function sendRating(verdict, reason) {
-    rate.querySelectorAll("button").forEach((b) => { b.disabled = true; });
-    try {
-      const r = await fetch(`${API}/rating`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(reason ? { verdict, reason, language: last } : { verdict, language: last }),
-      });
-      if (!r.ok) throw new Error();
-      say(thanks, "Thanks. We counted your answer, not your text.");
-    } catch (e) {
-      say(thanks, "That didn't go through. Try again in a moment.");
-      rate.querySelectorAll("button").forEach((b) => { b.disabled = false; });
-      send.disabled = !why.querySelector('[aria-pressed="true"]');
-    }
-  }
-  rate.addEventListener("click", (e) => {
-    const b = e.target.closest("button");
-    if (!b || b.disabled) return;
-    if (b.dataset.verdict) {
-      rate.querySelectorAll("[data-verdict]").forEach((v) => v.setAttribute("aria-pressed", String(v === b)));
-      if (b.dataset.verdict === "yes") { why.hidden = true; sendRating("yes"); }
-      else { why.hidden = false; say(thanks, ""); }
-    } else if (b.dataset.reason) {
-      why.querySelectorAll("[data-reason]").forEach((v) => v.setAttribute("aria-pressed", String(v === b)));
-      send.disabled = false;
-    } else if (b === send) {
-      sendRating("no", why.querySelector('[aria-pressed="true"]')?.dataset.reason);
-    }
-  });
-
-  // ---- Small helpers: examples, counter, copy, keyboard ----
-  const fromHelp = $("try-from-help");
-  const explain = () => say(fromHelp, from.selectedOptions[0]?.dataset.help);
-  from.addEventListener("change", explain);
-  box.querySelectorAll("[data-example]").forEach((b) => b.addEventListener("click", () => {
-    from.value = b.dataset.example;
-    text.value = b.dataset.text;
-    explain(); counter(); say(error, ""); text.focus({ preventScroll: true });
-  }));
-  text.addEventListener("input", () => { counter(); if (text.value.trim()) say(error, ""); });
-  text.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) form.requestSubmit(); });
-  $("try-keys").textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? "or press ⌘ + Enter" : "or press Ctrl + Enter";
-  copy.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(result.querySelector(".result-text")?.textContent || ""); copy.textContent = "Copied"; }
-    catch (e) { copy.textContent = "Select the text to copy"; }
-  });
-  form.addEventListener("submit", translate);
-  counter(); explain();
-  check();
+      if (r.ok && j.ready) { show("open"); fit(); return; }
+    } catch (e) { /* not reachable */ }
+    if (OPEN) { $("tx-closed-title").textContent = "The online demo isn't available right now."; show("closed"); }
+  })();
 })();
